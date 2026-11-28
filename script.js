@@ -1,398 +1,280 @@
-// ===== Scroll Progress Bar =====
-const updateScrollProgress = () => {
-    const scrollProgress = document.querySelector('.scroll-progress-bar');
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrollPercentage = (scrollTop / scrollHeight) * 100;
+const root = document.documentElement;
+const themeButton = document.querySelector('.theme-toggle');
+const languageButtons = [...document.querySelectorAll('[data-language]')];
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.site-nav');
+const navigationLinks = [...navigation.querySelectorAll('a')];
+const languageGroup = document.querySelector('.language-switch');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const descriptionMeta = document.querySelector('meta[name="description"]');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayout = matchMedia('(max-width: 53rem)');
 
-    if (scrollProgress) {
-        scrollProgress.style.width = scrollPercentage + '%';
+const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
+    element,
+    es: element.textContent,
+    en: element.dataset.en
+}));
+
+const translatedLabels = [...document.querySelectorAll('[data-en-label]')].map(element => ({
+    element,
+    es: element.getAttribute('aria-label'),
+    en: element.dataset.enLabel
+}));
+
+const metadata = {
+    es: {
+        title: document.title,
+        description: descriptionMeta.content,
+        theme: 'Modo claro'
+    },
+    en: {
+        title: 'Benjamín Palma | RPA & Backend Developer',
+        description: 'Portfolio of Benjamín Palma, a developer specializing in automation, RPA, machine learning, backend development, and cloud computing.',
+        theme: 'Light mode'
     }
 };
 
-window.addEventListener('scroll', updateScrollProgress);
+function savePreference(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // The control remains available when browser storage is disabled.
+    }
+}
 
-// ===== Navegación móvil =====
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+function setLanguage(language) {
+    root.lang = language;
+    for (const translation of translations) translation.element.textContent = translation[language];
+    for (const translation of translatedLabels) translation.element.setAttribute('aria-label', translation[language]);
+    for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.language === language);
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    document.title = metadata[language].title;
+    descriptionMeta.content = metadata[language].description;
+    themeButton.setAttribute('aria-label', metadata[language].theme);
+    themeButton.title = metadata[language].theme;
+}
+
+function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-pressed', theme === 'light');
+    themeMeta.content = theme === 'light' ? '#fafafa' : '#0a0a0a';
+}
+
+setTheme(root.dataset.theme || 'dark');
+if (root.dataset.preferredLanguage === 'en') setLanguage('en');
+
+for (const button of languageButtons) {
+    button.addEventListener('click', () => {
+        setLanguage(button.dataset.language);
+        savePreference('portfolio-language', button.dataset.language);
+    });
+}
+
+themeButton.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    savePreference('portfolio-theme', theme);
 });
 
-navLinks.forEach(link => {
+function setMenu(open) {
+    menuButton.setAttribute('aria-expanded', open);
+    navigation.classList.toggle('is-open', open);
+}
+
+menuButton.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') === 'false';
+    setMenu(open);
+    if (open) navigationLinks[0].focus();
+});
+for (const link of navigationLinks) {
     link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
-});
-
-// ===== Scroll suave =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offsetTop = target.offsetTop - 70;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// ===== Navbar scroll effect =====
-const navbar = document.querySelector('.navbar');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-
-    lastScroll = currentScroll;
-});
-
-// ===== Active nav link on scroll =====
-const sections = document.querySelectorAll('section[id]');
-
-function activateNavLink() {
-    const scrollY = window.pageYOffset;
-
-    sections.forEach(section => {
-        const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 100;
-        const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-
-        if (navLink) {
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                navLink.classList.add('active');
-            } else {
-                navLink.classList.remove('active');
-            }
-        }
+        if (!mobileLayout.matches) return;
+        setMenu(false);
+        document.querySelector(link.hash).focus({ preventScroll: true });
     });
 }
 
-window.addEventListener('scroll', activateNavLink);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuButton.focus();
+    }
+});
 
-// ===== Scroll reveal animations =====
-const revealElements = document.querySelectorAll('.stat-card, .lang-card, .tech-compact-category, .skill-card, .project-card, .timeline-item, .contact-method, .cta-card');
+function closeMenuOutside(event) {
+    if (menuButton.getAttribute('aria-expanded') === 'true' && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+        setMenu(false);
+    }
+}
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
+mobileLayout.addEventListener('change', () => setMenu(false));
 
-const revealOnScroll = () => {
-    const windowHeight = window.innerHeight;
-    const revealPoint = 100;
+document.getElementById('current-year').textContent = new Date().getFullYear();
+root.classList.add('js');
+languageGroup.hidden = false;
+themeButton.hidden = false;
+menuButton.hidden = false;
 
-    revealElements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
+const progressBar = document.querySelector('.scroll-progress');
+const navigationSections = navigationLinks
+    .map(link => ({ link, section: document.querySelector(link.hash) }))
+    .sort((first, second) => first.section.compareDocumentPosition(second.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+const hero = document.querySelector('.hero');
+let scrollFrame = 0;
+let currentLink;
 
-        if (elementTop < windowHeight - revealPoint) {
-            element.classList.add('reveal', 'active');
-        }
-    });
-};
+function renderScrollState() {
+    scrollFrame = 0;
+    const scrollable = root.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
+    const activeBoundary = Math.min(window.innerHeight * .33, 180);
+    let nextLink;
 
-window.addEventListener('scroll', revealOnScroll);
-revealOnScroll(); // Initial check
-
-// ===== Typing animation for hero section =====
-const heroTitle = document.querySelector('.hero-title');
-if (heroTitle) {
-    const text = heroTitle.textContent;
-    heroTitle.textContent = '';
-    let i = 0;
-
-    function typeWriter() {
-        if (i < text.length) {
-            heroTitle.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, 50);
-        }
+    for (const { link, section } of navigationSections) {
+        if (section.getBoundingClientRect().top <= activeBoundary) nextLink = link;
+    }
+    if (progress >= .999) nextLink = navigationLinks.at(-1);
+    if (currentLink !== nextLink) {
+        currentLink?.removeAttribute('aria-current');
+        nextLink?.setAttribute('aria-current', 'location');
+        currentLink = nextLink;
     }
 
-    // Start typing animation after page load
-    setTimeout(typeWriter, 1000);
+    progressBar.style.transform = `scaleX(${progress})`;
 }
 
-// ===== Parallax effect for hero background =====
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallaxElements = document.querySelectorAll('.grid-overlay');
+function requestScrollRender() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScrollState);
+}
+window.addEventListener('scroll', requestScrollRender, { passive: true });
+window.addEventListener('resize', requestScrollRender);
+document.addEventListener('toggle', requestScrollRender, true);
+renderScrollState();
 
-    parallaxElements.forEach(element => {
-        const speed = 0.5;
-        element.style.transform = `translateY(${scrolled * speed}px)`;
+for (const details of document.querySelectorAll('.project-details')) {
+    const summary = details.querySelector('summary');
+    summary.addEventListener('click', () => {
+        if (details.open || reducedMotion.matches) return;
+
+        requestAnimationFrame(() => {
+            if (!details.open) return;
+            const roomForDetails = Math.min(145, window.innerHeight * .25);
+            const scrollDistance = summary.getBoundingClientRect().bottom - (window.innerHeight - roomForDetails);
+            if (scrollDistance > 0) window.scrollBy({ top: scrollDistance, behavior: 'smooth' });
+        });
     });
-});
 
-// ===== Counter animation for stats =====
-const counters = document.querySelectorAll('.stat-card h3');
-const speed = 200; // Lower is faster
-
-const animateCounters = () => {
-    counters.forEach(counter => {
-        const target = counter.getAttribute('data-target') || counter.innerText;
-
-        // Skip if not a number
-        if (isNaN(parseInt(target))) return;
-
-        const updateCount = () => {
-            const count = +counter.innerText.replace(/[^0-9]/g, '');
-            const targetNum = +target.replace(/[^0-9]/g, '');
-            const increment = targetNum / speed;
-
-            if (count < targetNum) {
-                counter.innerText = Math.ceil(count + increment) + (target.includes('+') ? '+' : '') + (target.includes('%') ? '%' : '');
-                setTimeout(updateCount, 1);
-            } else {
-                counter.innerText = target;
-            }
-        };
-
-        updateCount();
+    details.addEventListener('transitionend', event => {
+        if (event.propertyName === 'block-size') requestScrollRender();
     });
-};
-
-// Intersection Observer for counter animation
-const observerOptions = {
-    threshold: 0.5,
-    rootMargin: '0px'
-};
-
-const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            animateCounters();
-            counterObserver.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-const statsSection = document.querySelector('.about-stats');
-if (statsSection) {
-    counterObserver.observe(statsSection);
 }
 
-// ===== Smooth reveal for sections =====
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.remove('awaiting-reveal');
+            target.classList.add('revealing');
+            revealObserver.unobserve(target);
         }
-    });
-}, {
-    threshold: 0.15
-});
-
-document.querySelectorAll('.reveal').forEach(element => {
-    revealObserver.observe(element);
-});
-
-// ===== Tech tags hover effect =====
-const techTags = document.querySelectorAll('.tech-tag');
-
-techTags.forEach(tag => {
-    tag.addEventListener('mouseenter', function() {
-        this.style.transform = 'scale(1.05)';
-    });
-
-    tag.addEventListener('mouseleave', function() {
-        this.style.transform = 'scale(1)';
-    });
-});
-
-// ===== Project cards 3D tilt effect =====
-const projectCards = document.querySelectorAll('.project-card, .skill-card, .lang-card');
-
-projectCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-    });
-});
-
-// ===== Scroll indicator hide on scroll =====
-const scrollIndicator = document.querySelector('.scroll-indicator');
-
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 300 && scrollIndicator) {
-        scrollIndicator.style.opacity = '0';
-        scrollIndicator.style.visibility = 'hidden';
-    } else if (scrollIndicator) {
-        scrollIndicator.style.opacity = '1';
-        scrollIndicator.style.visibility = 'visible';
+    }, { rootMargin: '0px 0px 24px 0px' });
+    const viewportBottom = window.innerHeight;
+    const offscreenElements = [...document.querySelectorAll('[data-reveal]')]
+        .filter(element => element.getBoundingClientRect().top >= viewportBottom);
+    for (const element of offscreenElements) {
+        element.classList.add('awaiting-reveal');
+        revealObserver.observe(element);
     }
-});
-
-// ===== Code card animation =====
-const codeCard = document.querySelector('.code-card');
-
-if (codeCard) {
-    setTimeout(() => {
-        codeCard.style.animation = 'fadeInRight 0.8s ease, float 3s ease-in-out infinite';
-    }, 1000);
 }
 
-// Add float animation to CSS
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes float {
-        0%, 100% {
-            transform: translateY(0px);
-        }
-        50% {
-            transform: translateY(-10px);
-        }
-    }
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const orbit = document.querySelector('.orbit-scene');
+let orbitFrame = 0;
 
-    .scroll-indicator {
-        transition: opacity 0.3s, visibility 0.3s;
-    }
-`;
-document.head.appendChild(style);
-
-// ===== Button ripple effect =====
-const buttons = document.querySelectorAll('.btn');
-
-buttons.forEach(button => {
-    button.addEventListener('click', function(e) {
-        const ripple = document.createElement('span');
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        ripple.classList.add('ripple');
-
-        this.appendChild(ripple);
-
-        setTimeout(() => {
-            ripple.remove();
-        }, 600);
+hero.addEventListener('pointermove', event => {
+    if (orbitFrame || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+    orbitFrame = requestAnimationFrame(() => {
+        orbitFrame = 0;
+        const bounds = hero.getBoundingClientRect();
+        orbit.style.setProperty('--shift-x', `${(event.clientX - bounds.left - bounds.width / 2) * .028}px`);
+        orbit.style.setProperty('--shift-y', `${(event.clientY - bounds.top - bounds.height / 2) * .036}px`);
     });
 });
-
-// ===== Add data-target attributes to stat cards =====
-document.addEventListener('DOMContentLoaded', () => {
-    const statNumbers = document.querySelectorAll('.stat-card h3');
-    statNumbers.forEach(stat => {
-        stat.setAttribute('data-target', stat.innerText);
-        // Reset to 0 for animation
-        if (!isNaN(parseInt(stat.innerText))) {
-            stat.innerText = '0';
-        }
-    });
+hero.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame = 0;
+    orbit.style.removeProperty('--shift-x');
+    orbit.style.removeProperty('--shift-y');
 });
 
-// ===== Cursor glow effect (optional, modern touch) =====
-const cursor = document.createElement('div');
-cursor.classList.add('cursor-glow');
-document.body.appendChild(cursor);
+const starfield = document.querySelector('.starfield');
+const constellations = [
+    [[.02, .28], [.096, .20], [.143, .24], [.208, .115], [.262, .15]],
+    [[.53, .16], [.586, .11], [.649, .21], [.718, .17], [.785, .09]],
+    [[.785, .09], [.855, .19], [.93, .165], [.985, .27]],
+    [[.841, .80], [.9, .71], [.965, .76], [.994, .66]],
+    [[.037, .77], [.115, .84], [.194, .74], [.257, .82], [.327, .71]]
+];
 
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
-
-// Add cursor glow styles
-const cursorStyle = document.createElement('style');
-cursorStyle.textContent = `
-    .cursor-glow {
-        position: fixed;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        transition: width 0.3s, height 0.3s;
-        z-index: 9999;
-        display: none;
-    }
-
-    @media (min-width: 768px) {
-        .cursor-glow {
-            display: block;
-        }
-    }
-
-    .btn:hover ~ .cursor-glow,
-    a:hover ~ .cursor-glow,
-    .lang-card:hover ~ .cursor-glow {
-        width: 40px;
-        height: 40px;
-    }
-`;
-document.head.appendChild(cursorStyle);
-
-// ===== Loading animation =====
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// ===== Console message =====
-console.log('%c¡Hola! 👋', 'color: #10b981; font-size: 24px; font-weight: bold;');
-console.log('%cGracias por visitar mi portafolio', 'color: #34d399; font-size: 16px;');
-console.log('%cSi estás interesado en trabajar juntos, ¡contáctame!', 'color: #10b981; font-size: 14px;');
-console.log('%c\n💻 Desarrollado con ❤️ por Benjamín Palma', 'color: #c9d1d9; font-size: 12px;');
-
-// ===== Initialize all animations on load =====
-document.addEventListener('DOMContentLoaded', () => {
-    // Add reveal class to elements
-    document.querySelectorAll('.stat-card, .lang-card, .tech-compact-category, .skill-card, .project-card, .timeline-item').forEach(el => {
-        el.classList.add('reveal');
-    });
-
-    // Trigger initial reveal check
-    revealOnScroll();
-
-    // Activate first nav link
-    activateNavLink();
-
-    // Update current year dynamically
-    const yearElement = document.getElementById('current-year');
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-});
-
-// ===== Performance optimization: Throttle scroll events =====
-function throttle(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
+function seededRandom(seed) {
+    return () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
     };
 }
 
-// Apply throttling to scroll events
-window.addEventListener('scroll', throttle(revealOnScroll, 100));
-window.addEventListener('scroll', throttle(activateNavLink, 100));
+let starWidth = 0;
+let starHeight = 0;
+
+function drawStars() {
+    const context = starfield.getContext('2d');
+    const width = hero.clientWidth;
+    const height = hero.clientHeight;
+    if (!context || !width || !height) return;
+
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    const pixelWidth = Math.round(width * scale);
+    const pixelHeight = Math.round(height * scale);
+    if (starWidth === pixelWidth && starHeight === pixelHeight) return;
+    starWidth = starfield.width = pixelWidth;
+    starHeight = starfield.height = pixelHeight;
+    context.scale(pixelWidth / width, pixelHeight / height);
+
+    const starColor = '142 142 142';
+    const random = seededRandom(9827);
+    const starCount = Math.round(75 + width / 7);
+    for (let index = 0; index < starCount; index++) {
+        const x = random() * width;
+        const y = random() * height;
+        const size = .35 + random() ** 3 * 1.1;
+        const alpha = .18 + random() * .54;
+        context.beginPath();
+        context.fillStyle = `rgb(${starColor} / ${alpha})`;
+        context.arc(x, y, size, 0, Math.PI * 2);
+        context.fill();
+    }
+
+    context.strokeStyle = `rgb(${starColor} / .16)`;
+    context.fillStyle = `rgb(${starColor} / .65)`;
+    for (const path of constellations) {
+        context.beginPath();
+        path.forEach(([x, y], index) => {
+            if (index === 0) context.moveTo(x * width, y * height);
+            else context.lineTo(x * width, y * height);
+        });
+        context.stroke();
+
+        for (const [x, y] of path) {
+            context.beginPath();
+            context.arc(x * width, y * height, 1.15, 0, Math.PI * 2);
+            context.fill();
+        }
+    }
+}
+
+
+drawStars();
+if ('ResizeObserver' in window) new ResizeObserver(drawStars).observe(hero);
+else window.addEventListener('resize', drawStars);

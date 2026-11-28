@@ -1,810 +1,343 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Benjamín Palma - Desarrollador especializado en Automatización, RPA, Machine Learning, Backend y Cloud Computing">
-    <title>Benjamín Palma | Automatización & Backend Developer</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Portafolio de Benjamín Palma, desarrollador especializado en Automatización, RPA, Machine Learning, Backend y Cloud Computing.">
+    <title>Benjamín Palma | Desarrollador RPA y Backend</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+    <script>
+        try {
+            const theme = localStorage.getItem('portfolio-theme');
+            const language = localStorage.getItem('portfolio-language');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+            if (language === 'en') document.documentElement.dataset.preferredLanguage = 'en';
+        } catch {}
+    </script>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress">
-        <div class="scroll-progress-bar"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <span class="logo">&lt;BP/&gt;</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#inicio" class="nav-link">Inicio</a></li>
-                <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
-                <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
-                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-                <li><a href="#contacto" class="nav-link">Contacto</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-background">
-            <div class="grid-overlay"></div>
-        </div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="greeting">Hola, soy</p>
-                <h1 class="hero-name">Benjamín Palma</h1>
-                <p class="hero-title">Automatización & RPA | Machine Learning | Backend | Cloud | DevSecOps</p>
-                <p class="hero-description">
-                    Desarrollador de 20 años especializado en <strong>Automatización de procesos</strong> y soluciones inteligentes.
-                    Experiencia en RPA, Machine Learning, Backend con Java/Spring Boot, Cloud Computing y Big Data.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">
-                        <i class="fas fa-code"></i> Ver proyectos
-                    </a>
-                    <a href="https://github.com/benjazJJ" target="_blank" class="btn btn-secondary">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="#contacto" class="btn btn-outline">
-                        <i class="fas fa-envelope"></i> Contactarme
-                    </a>
+    <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="scroll-progress" aria-hidden="true"></div>
+        <div class="container header-inner">
+            <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">BP</span><span>Benjamín Palma</span></a>
+            <nav class="site-nav" id="navegacion" aria-label="Navegación principal" data-en-label="Main navigation">
+                <a href="#sobre-mi" data-en="About">Sobre mí</a>
+                <a href="#proyectos" data-en="Projects">Proyectos</a>
+                <a href="#experiencia" data-en="Experience">Experiencia</a>
+                <a href="#tecnologias" data-en="Tech stack">Tecnologías</a>
+                <a href="#contacto" data-en="Contact">Contacto</a>
+            </nav>
+            <div class="header-controls">
+                <div class="language-switch" role="group" aria-label="Idioma" data-en-label="Language" hidden>
+                    <button type="button" data-language="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+                    <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
                 </div>
-            </div>
-            <div class="hero-image">
-                <div class="code-card">
-                    <div class="card-header">
-                        <span class="dot red"></span>
-                        <span class="dot yellow"></span>
-                        <span class="dot green"></span>
-                    </div>
-                    <div class="card-body">
-                        <pre><code><span class="comment">// Automation & Backend Developer</span>
-<span class="keyword">public class</span> <span class="class-name">Developer</span> {
-    <span class="keyword">private String</span> name = <span class="string">"Benjamín Palma"</span>;
-    <span class="keyword">private int</span> age = <span class="number">20</span>;
-    <span class="keyword">private String[]</span> specialties = {
-        <span class="string">"RPA & Automatización"</span>,
-        <span class="string">"Machine Learning"</span>,
-        <span class="string">"Java & Spring Boot"</span>,
-        <span class="string">"Cloud & Big Data"</span>,
-        <span class="string">"BPM & Scrum"</span>
-    };
-}</code></pre>
-                    </div>
-                </div>
+                <button class="icon-button theme-toggle" type="button" aria-label="Modo claro" title="Modo claro" aria-pressed="false" hidden>
+                    <span class="theme-icon" aria-hidden="true"></span>
+                </button>
+                <button class="icon-button menu-toggle" type="button" aria-label="Menú" data-en-label="Menu" aria-controls="navegacion" aria-expanded="false" hidden>
+                    <span class="menu-icon" aria-hidden="true"></span>
+                </button>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
+    </header>
 
-    <!-- Sobre mí Section -->
-    <section id="sobre-mi" class="about">
-        <div class="container">
-            <h2 class="section-title">Sobre mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-intro">
-                        Tengo 20 años y mi especialización principal es <strong>Automatización y RPA</strong>. Me desarrollo
-                        profesionalmente en áreas como <strong>Machine Learning</strong>, <strong>Deep Learning</strong>,
-                        <strong>desarrollo de software</strong>, <strong>Cloud Computing</strong>, <strong>Big Data</strong>,
-                        <strong>BPM</strong> y <strong>Gestión de Proyectos con Scrum</strong>.
-                    </p>
-                    <p>
-                        Me considero una persona <strong>responsable</strong>, <strong>perseverante</strong> y con muchas
-                        ganas de seguir aprendiendo. Me apasiona <strong>automatizar procesos</strong>, crear soluciones
-                        inteligentes con IA y desarrollar aplicaciones robustas que optimicen operaciones empresariales.
-                    </p>
-                    <p>
-                        Durante mi formación he trabajado en proyectos de automatización, inteligencia artificial y desarrollo
-                        backend utilizando tecnologías como <strong>Python</strong>, <strong>Java</strong>, <strong>Spring Boot</strong>,
-                        <strong>RPA</strong>, <strong>Machine Learning</strong>, <strong>Google Cloud Platform</strong>,
-                        <strong>BPM</strong>, <strong>UML</strong> y metodologías <strong>Scrum</strong>.
-                    </p>
+    <main id="contenido" tabindex="-1">
+        <section id="inicio" class="hero" aria-labelledby="hero-title">
+            <canvas class="starfield" aria-hidden="true"></canvas>
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration!">¡Disponible para colaborar!</span></p>
+                    <h1 id="hero-title"><span>Benjamín</span> <span>Palma</span></h1>
+                    <p class="hero-role" data-en="Automation &amp; backend developer">Desarrollador de automatización &amp; backend</p>
+                    <p class="hero-description" data-en="I build automation, machine learning, and backend solutions with Java and Spring Boot. My work also spans cloud, big data, and DevSecOps.">Construyo soluciones de automatización, Machine Learning y backend con Java y Spring Boot. También trabajo con cloud, Big Data y DevSecOps.</p>
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="button button-primary" data-en="View projects">Ver proyectos</a>
+                        <a href="#contacto" class="button button-secondary" data-en="Contact me">Contactarme</a>
+                        <a class="hero-social" href="https://github.com/benjazJJ" target="_blank" rel="noopener">GitHub</a>
+                    </div>
                 </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <i class="fas fa-robot"></i>
-                        <h3>RPA</h3>
-                        <p>Especialización principal</p>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-brain"></i>
-                        <h3>ML/DL</h3>
-                        <p>Inteligencia Artificial</p>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-tasks"></i>
-                        <h3>Scrum</h3>
-                        <p>Gestión ágil</p>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="orbit-scene">
+                        <div class="orbit orbit-wide"></div>
+                        <div class="orbit orbit-near"></div>
+                        <div class="planet"></div>
+                        <div class="orbit orbit-front"></div>
+                        <span class="orbit-star star-a"></span>
+                        <span class="orbit-star star-b"></span>
+                        <span class="orbit-star star-c"></span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="container hero-edge" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
 
-    <!-- Tecnologías Section -->
-    <section id="tecnologias" class="technologies">
-        <div class="container">
-            <h2 class="section-title">Stack Tecnológico</h2>
-
-            <!-- Lenguajes y Frameworks principales -->
-            <div class="tech-main-langs">
-                <h3 class="tech-subtitle">Lenguajes & Frameworks Principales</h3>
-                <div class="main-langs-grid">
-                    <div class="lang-card">
-                        <i class="fab fa-python"></i>
-                        <span>Python</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-java"></i>
-                        <span>Java</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-js"></i>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-android"></i>
-                        <span>Kotlin</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fas fa-leaf"></i>
-                        <span>Spring Boot</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-react"></i>
-                        <span>React</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-html5"></i>
-                        <span>HTML5</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fab fa-css3-alt"></i>
-                        <span>CSS3</span>
-                    </div>
-                    <div class="lang-card">
-                        <i class="fas fa-database"></i>
-                        <span>SQL</span>
-                    </div>
-                </div>
+        <section id="proyectos" class="section container" aria-labelledby="projects-title" tabindex="-1">
+            <div class="section-heading" data-reveal>
+                <h2 id="projects-title" data-en="Featured projects">Proyectos destacados</h2>
+                <p data-en="Process automation, microservices, real-time data, security, mobile applications, and AI.">Automatización de procesos, microservicios, datos en tiempo real, seguridad, aplicaciones móviles e IA.</p>
             </div>
-
-            <!-- Grid de categorías compacto -->
-            <div class="tech-compact-grid">
-                <!-- Automatización & RPA -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-robot"></i> Automatización & RPA</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">RPA</span>
-                        <span class="tech-tag">Selenium</span>
-                        <span class="tech-tag">BPM</span>
-                        <span class="tech-tag">Process Mining</span>
-                        <span class="tech-tag">Workflow</span>
-                    </div>
-                </div>
-
-                <!-- Machine Learning -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-brain"></i> Machine Learning & IA</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">ML</span>
-                        <span class="tech-tag">Deep Learning</span>
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">NumPy</span>
-                        <span class="tech-tag">Neural Networks</span>
-                    </div>
-                </div>
-
-                <!-- Backend -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-server"></i> Backend & Frameworks</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Spring Boot</span>
-                        <span class="tech-tag">Spring Security</span>
-                        <span class="tech-tag">WebFlux</span>
-                        <span class="tech-tag">JPA/Hibernate</span>
-                        <span class="tech-tag">JWT</span>
-                        <span class="tech-tag">Microservicios</span>
-                    </div>
-                </div>
-
-                <!-- Frontend -->
-                <div class="tech-compact-category">
-                    <h4><i class="fab fa-react"></i> Frontend Development</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">HTML5</span>
-                        <span class="tech-tag">CSS3</span>
-                        <span class="tech-tag">Responsive Design</span>
-                    </div>
-                </div>
-
-                <!-- Mobile -->
-                <div class="tech-compact-category">
-                    <h4><i class="fab fa-android"></i> Mobile Development</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Android Studio</span>
-                        <span class="tech-tag">Kotlin</span>
-                        <span class="tech-tag">REST APIs</span>
-                    </div>
-                </div>
-
-                <!-- Cloud & Big Data -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-cloud"></i> Cloud & Big Data</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Google Cloud</span>
-                        <span class="tech-tag">BigQuery</span>
-                        <span class="tech-tag">Pub/Sub</span>
-                        <span class="tech-tag">Dataflow</span>
-                        <span class="tech-tag">Looker Studio</span>
-                        <span class="tech-tag">Cloud Run</span>
-                    </div>
-                </div>
-
-                <!-- DevOps & DevSecOps -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-cogs"></i> DevOps & DevSecOps</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">Jenkins</span>
-                        <span class="tech-tag">OWASP ZAP</span>
-                        <span class="tech-tag">Grafana</span>
-                        <span class="tech-tag">Git</span>
-                        <span class="tech-tag">CI/CD</span>
-                    </div>
-                </div>
-
-                <!-- Gestión & Metodologías -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-tasks"></i> Gestión & Metodologías</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Scrum</span>
-                        <span class="tech-tag">Agile</span>
-                        <span class="tech-tag">UML</span>
-                        <span class="tech-tag">BPM</span>
-                        <span class="tech-tag">Gestión de Proyectos</span>
-                    </div>
-                </div>
-
-                <!-- Herramientas -->
-                <div class="tech-compact-category">
-                    <h4><i class="fas fa-tools"></i> Herramientas</h4>
-                    <div class="tech-tags">
-                        <span class="tech-tag">VS Code</span>
-                        <span class="tech-tag">Postman</span>
-                        <span class="tech-tag">StarUML</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">Google Colab</span>
-                        <span class="tech-tag">GitHub</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Habilidades Section -->
-    <section id="habilidades" class="skills">
-        <div class="container">
-            <h2 class="section-title">Áreas de Especialización</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3>Automatización & RPA</h3>
-                    <p>Especialización en automatización de procesos empresariales, RPA y BPM para optimizar operaciones y reducir tareas repetitivas.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Machine Learning & Deep Learning</h3>
-                    <p>Desarrollo de modelos de inteligencia artificial, redes neuronales y soluciones predictivas con Python y frameworks ML.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>Desarrollo Backend</h3>
-                    <p>Desarrollo de APIs REST, microservicios y aplicaciones backend robustas con Java y Spring Boot.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>Cloud Computing & Big Data</h3>
-                    <p>Arquitecturas cloud en GCP, procesamiento de datos en tiempo real con Pub/Sub, Dataflow y BigQuery.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-tasks"></i>
-                    </div>
-                    <h3>Gestión de Proyectos & Scrum</h3>
-                    <p>Planificación y gestión de proyectos utilizando metodologías ágiles, Scrum y herramientas de organización.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-sitemap"></i>
-                    </div>
-                    <h3>Arquitectura & Modelado UML</h3>
-                    <p>Diseño y documentación de arquitecturas de software, modelado UML, BPM y patrones de diseño.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proyectos Section -->
-    <section id="proyectos" class="projects">
-        <div class="container">
-            <h2 class="section-title">Proyectos Destacados</h2>
-            <div class="projects-grid">
-                <!-- Proyecto 1: Microservicios -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-project-diagram"></i>
-                        </div>
-                        <span class="project-tag">Backend</span>
-                    </div>
-                    <h3>Sistema basado en Microservicios</h3>
-                    <p class="project-description">
-                        Arquitectura de microservicios con Java y Spring Boot compuesta por Auth Service,
-                        Beneficiarios Service, Autorizaciones Service y Pagos Service. Implementación de
-                        autenticación JWT, comunicación reactiva con WebClient y WebFlux.
-                    </p>
-                    <div class="project-features">
-                        <h4>Características principales:</h4>
-                        <ul>
-                            <li>Autenticación y autorización con JWT y Spring Security</li>
-                            <li>Comunicación entre microservicios con WebClient</li>
-                            <li>Programación reactiva con WebFlux</li>
-                            <li>Gestión de beneficiarios y autorizaciones</li>
-                            <li>Subida y descarga de documentos PDF</li>
-                            <li>Validación y manejo de errores distribuidos</li>
+            <article class="project-card featured-project" data-reveal aria-labelledby="rpa-project-title">
+                <div class="project-body">
+                    <p class="project-category" data-en="Automation · Team academic project">Automatización · Proyecto académico en equipo</p>
+                    <h3 id="rpa-project-title" data-en="RPA TestFire · Bank transaction reconciliation">RPA TestFire · Conciliación de movimientos bancarios</h3>
+                    <p class="project-description" data-en="An academic project that automates reconciliation for a demo bank and routes discrepancies for human review.">Proyecto académico que automatiza la conciliación de movimientos de un banco de demostración y deriva las diferencias a revisión humana.</p>
+                    <div class="featured-contribution">
+                        <h4 data-en="Developed in Rocketbot">Desarrollo en Rocketbot</h4>
+                        <p data-en="Gustavo Espinoza and I worked together on every stage, including the development of both Rocketbot robots.">Gustavo Espinoza y yo trabajamos juntos en todas las etapas, incluido el desarrollo de los dos robots en Rocketbot.</p>
+                        <ul class="featured-roles">
+                            <li><strong data-en="Dispatcher.">Encolador.</strong> <span data-en="Extracts transactions from TestFire and runs the Python scripts that reconcile the data and generate the Excel report. It then queues the cases in Neon PostgreSQL.">Extrae los movimientos de TestFire y ejecuta los scripts de Python que concilian los datos y generan el Excel. Luego encola los casos en PostgreSQL alojado en Neon.</span></li>
+                            <li><strong data-en="Processor.">Procesador.</strong> <span data-en="Takes cases from the shared queue, coordinates notifications, and records how people respond.">Toma los casos de la cola compartida, orquesta el envío de avisos y registra la clasificación de las respuestas.</span></li>
                         </ul>
                     </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Java 21</span>
-                        <span class="tech-badge">Spring Boot</span>
-                        <span class="tech-badge">Spring Security</span>
-                        <span class="tech-badge">WebFlux</span>
-                        <span class="tech-badge">JPA</span>
-                        <span class="tech-badge">JWT</span>
-                        <span class="tech-badge">MySQL</span>
+                    <ul class="tags"><li>Rocketbot</li><li>Python</li><li>Excel</li><li>PostgreSQL (Neon)</li><li>Google Sheets</li></ul>
+                    <div class="project-links">
+                        <a class="text-link repository" href="https://github.com/benjazJJ/rpa_testfire/tree/evaluacion3-api-outlook-cola" target="_blank" rel="noopener" data-en="Project source">Código del proyecto</a>
+                        <a class="text-link repository" href="https://github.com/benjazJJ/rpa_testfire/commit/08b1ad3e1ed0aeb46acea8c83f21443ff3123b5a" target="_blank" rel="noopener" data-en="View reconciliation code">Ver código de conciliación</a>
                     </div>
                 </div>
-
-                <!-- Proyecto 2: Big Data -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-cloud"></i>
-                        </div>
-                        <span class="project-tag">Big Data</span>
-                    </div>
-                    <h3>Plataforma Big Data en Tiempo Real</h3>
-                    <p class="project-description">
-                        Arquitectura de procesamiento de datos en streaming en Google Cloud Platform para una
-                        plataforma de subastas de componentes electrónicos. Sistema completo desde ingesta
-                        hasta visualización de datos.
-                    </p>
-                    <div class="project-features">
-                        <h4>Arquitectura implementada:</h4>
-                        <ul>
-                            <li>Webhook → Google Cloud Pub/Sub → Dataflow → BigQuery → Looker Studio</li>
-                            <li>Procesamiento de eventos en tiempo real</li>
-                            <li>Transformación y normalización de datos</li>
-                            <li>Pipelines de Dataflow para streaming</li>
-                            <li>Dashboard interactivo con Looker Studio</li>
-                            <li>Análisis de ventas y tendencias</li>
-                        </ul>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Google Cloud</span>
-                        <span class="tech-badge">Pub/Sub</span>
-                        <span class="tech-badge">Dataflow</span>
-                        <span class="tech-badge">BigQuery</span>
-                        <span class="tech-badge">Looker Studio</span>
-                        <span class="tech-badge">Cloud Run</span>
-                        <span class="tech-badge">Python</span>
-                    </div>
-                </div>
-
-                <!-- Proyecto 3: DevSecOps -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <span class="project-tag">DevSecOps</span>
-                    </div>
-                    <h3>Pipeline CI/CD con Seguridad Integrada</h3>
-                    <p class="project-description">
-                        Implementación de pipeline CI/CD orientado a seguridad utilizando Jenkins, Docker y OWASP ZAP.
-                        Integración de análisis de vulnerabilidades en el ciclo de desarrollo.
-                    </p>
-                    <div class="project-features">
-                        <h4>Implementación:</h4>
-                        <ul>
-                            <li>Configuración de Jenkins con pipelines automatizados</li>
-                            <li>Integración de Docker para contenedores</li>
-                            <li>Análisis de seguridad con OWASP ZAP</li>
-                            <li>Identificación y corrección de vulnerabilidades SQL</li>
-                            <li>Implementación de consultas parametrizadas</li>
-                            <li>Monitorización con Grafana</li>
-                        </ul>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Jenkins</span>
-                        <span class="tech-badge">Docker</span>
-                        <span class="tech-badge">OWASP ZAP</span>
-                        <span class="tech-badge">Flask</span>
-                        <span class="tech-badge">SQLite</span>
-                        <span class="tech-badge">Grafana</span>
-                        <span class="tech-badge">Python</span>
-                    </div>
-                </div>
-
-                <!-- Proyecto 4: Arquitectura UML -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-sitemap"></i>
-                        </div>
-                        <span class="project-tag">Arquitectura</span>
-                    </div>
-                    <h3>Diseño de Arquitectura de Software</h3>
-                    <p class="project-description">
-                        Diseño y documentación completa de arquitectura de software utilizando UML y el modelo 4+1
-                        para un sistema integral de gestión empresarial.
-                    </p>
-                    <div class="project-features">
-                        <h4>Diagramas desarrollados:</h4>
-                        <ul>
-                            <li>Casos de uso, clases y secuencia</li>
-                            <li>Diagramas de comunicación y actividad</li>
-                            <li>Diagramas de componentes y paquetes</li>
-                            <li>Infraestructura y entidad-relación</li>
-                            <li>Módulos: IoT, Producción, Inventario, Calidad</li>
-                            <li>Seguridad y control de usuarios</li>
-                        </ul>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">UML</span>
-                        <span class="tech-badge">StarUML</span>
-                        <span class="tech-badge">Modelo 4+1</span>
-                        <span class="tech-badge">Patrones de Diseño</span>
-                    </div>
-                </div>
-
-                <!-- Proyecto 5: StoreFit App -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fab fa-android"></i>
-                        </div>
-                        <span class="project-tag">Mobile</span>
-                    </div>
-                    <h3>StoreFit - App E-commerce Android</h3>
-                    <p class="project-description">
-                        Aplicación móvil de e-commerce desarrollada en Android Studio con Kotlin, conectada
-                        a una arquitectura de microservicios backend. Sistema completo de tienda online con
-                        gestión de productos, carrito de compras y procesamiento de pedidos.
-                    </p>
-                    <div class="project-features">
-                        <h4>Características principales:</h4>
-                        <ul>
-                            <li>Desarrollo nativo Android con Kotlin</li>
-                            <li>Integración con arquitectura de microservicios</li>
-                            <li>Catálogo de productos con búsqueda y filtros</li>
-                            <li>Carrito de compras y gestión de pedidos</li>
-                            <li>Autenticación y perfiles de usuario</li>
-                            <li>Consumo de APIs REST desde la app móvil</li>
-                        </ul>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Kotlin</span>
-                        <span class="tech-badge">Android Studio</span>
-                        <span class="tech-badge">Microservicios</span>
-                        <span class="tech-badge">REST API</span>
-                        <span class="tech-badge">Java Backend</span>
-                    </div>
-                    <a href="https://github.com/benjazJJ/AppStorefit_Grupo1" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> Ver en GitHub
-                    </a>
-                </div>
-
-                <!-- Proyecto 6: Clasificador de Imágenes ML -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <span class="project-tag">Machine Learning</span>
-                    </div>
-                    <h3>Clasificador de Imágenes con Perceptrón</h3>
-                    <p class="project-description">
-                        Proyecto de Machine Learning para clasificación de imágenes implementando un perceptrón
-                        desde cero en Python. Desarrollo en Google Colab con procesamiento de datasets y
-                        entrenamiento de red neuronal.
-                    </p>
-                    <div class="project-features">
-                        <h4>Implementación:</h4>
-                        <ul>
-                            <li>Desarrollo de perceptrón desde cero en Python</li>
-                            <li>Procesamiento y normalización de imágenes</li>
-                            <li>Entrenamiento y validación del modelo</li>
-                            <li>Evaluación de métricas de precisión</li>
-                            <li>Visualización de resultados y matrices de confusión</li>
-                            <li>Desarrollo en Google Colab con notebooks interactivos</li>
-                        </ul>
-                    </div>
-                    <div class="project-tech">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Machine Learning</span>
-                        <span class="tech-badge">Perceptrón</span>
-                        <span class="tech-badge">Google Colab</span>
-                        <span class="tech-badge">NumPy</span>
-                        <span class="tech-badge">Clasificación</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experiencia Section -->
-    <section id="experiencia" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experiencia Técnica</h2>
-            <div class="experience-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Automatización & RPA</h3>
-                        <p class="timeline-period">Especialización principal</p>
-                        <p>
-                            Desarrollo de soluciones de automatización de procesos empresariales (RPA),
-                            automatización web con Selenium y modelado BPM para optimizar workflows y reducir operaciones manuales.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>RPA</span>
-                            <span>Selenium</span>
-                            <span>Python Automation</span>
-                            <span>BPM</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Machine Learning & AI</h3>
-                        <p class="timeline-period">Proyectos de inteligencia artificial</p>
-                        <p>
-                            Desarrollo de modelos de Machine Learning y Deep Learning para análisis
-                            predictivo y soluciones inteligentes utilizando Python y frameworks ML.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>Machine Learning</span>
-                            <span>Deep Learning</span>
-                            <span>Python</span>
-                            <span>TensorFlow</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Desarrollo Mobile</h3>
-                        <p class="timeline-period">Aplicaciones Android</p>
-                        <p>
-                            Desarrollo de aplicaciones móviles nativas para Android con Kotlin en Android Studio,
-                            integradas con arquitecturas de microservicios y APIs REST.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>Kotlin</span>
-                            <span>Android Studio</span>
-                            <span>REST APIs</span>
-                            <span>Mobile Development</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Desarrollo Backend</h3>
-                        <p class="timeline-period">Proyectos académicos y técnicos</p>
-                        <p>
-                            Desarrollo de aplicaciones backend con Java y Spring Boot. Implementación de
-                            microservicios, APIs REST, autenticación JWT y comunicación reactiva.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>Java</span>
-                            <span>Spring Boot</span>
-                            <span>Microservicios</span>
-                            <span>WebFlux</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Cloud Computing & Big Data</h3>
-                        <p class="timeline-period">Proyectos de procesamiento de datos</p>
-                        <p>
-                            Diseño e implementación de arquitecturas cloud en GCP. Procesamiento de datos
-                            en tiempo real con Pub/Sub, Dataflow y BigQuery.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>Google Cloud</span>
-                            <span>BigQuery</span>
-                            <span>Dataflow</span>
-                            <span>Streaming</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3>Gestión de Proyectos</h3>
-                        <p class="timeline-period">Metodologías ágiles</p>
-                        <p>
-                            Planificación y gestión de proyectos utilizando Scrum, modelado UML y
-                            documentación de arquitecturas de software.
-                        </p>
-                        <div class="timeline-skills">
-                            <span>Scrum</span>
-                            <span>UML</span>
-                            <span>BPM</span>
-                            <span>Agile</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GitHub Section -->
-    <section id="github" class="github-section">
-        <div class="container">
-            <h2 class="section-title">GitHub</h2>
-            <div class="github-content">
-                <div class="github-info">
-                    <i class="fab fa-github github-logo"></i>
-                    <p>Visita mi perfil de GitHub para ver más proyectos y contribuciones</p>
-                    <a href="https://github.com/benjazJJ" target="_blank" class="btn btn-github">
-                        <i class="fab fa-github"></i> Ver perfil de GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contacto Section -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>¡Hablemos!</h3>
-                    <p>
-                        Estoy interesado en participar en proyectos donde pueda seguir aprendiendo y
-                        aportar con mis conocimientos técnicos. Si tienes alguna oportunidad o simplemente
-                        quieres conectar, no dudes en contactarme.
-                    </p>
-                    <div class="contact-methods">
-                        <a href="mailto:be.palmap@duocuc.cl" class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>be.palmap@duocuc.cl</p>
-                            </div>
+                <div class="featured-evidence">
+                    <h4 data-en="Documented results">Resultados documentados</h4>
+                    <ul class="evidence-metrics">
+                        <li><strong>100</strong><span data-en="transactions extracted from the demo bank">movimientos extraídos del banco de demostración</span></li>
+                        <li><strong data-en="1,000">1.000</strong><span data-en="cases in the queue simulation">casos en la simulación de la cola</span></li>
+                    </ul>
+                    <figure class="evidence-figure">
+                        <a class="evidence-image" href="assets/rpa-testfire-evidencia.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de la simulación" data-en-label="Enlarge simulation screenshot">
+                            <img src="assets/rpa-testfire-evidencia.webp" width="1002" height="110" loading="lazy" decoding="async" alt="">
                         </a>
-                        <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" class="contact-method">
-                            <i class="fab fa-linkedin"></i>
-                            <div>
-                                <h4>LinkedIn</h4>
-                                <p>linkedin.com/in/benjaminpalma</p>
+                        <figcaption data-en="Capture from the technical report. The simulation stopped after case 600 and resumed at 601.">Captura del informe técnico. La simulación se detuvo tras el caso 600 y se reanudó desde el 601.</figcaption>
+                    </figure>
+                    <div class="evidence-trace">
+                        <h4 data-en="Traceability in Google Sheets">Trazabilidad en Google Sheets</h4>
+                        <p data-en="The audit log records the run ID, module, status, duration and evidence link for each step.">La auditoría registra el ID de ejecución, el módulo, el estado, la duración y el enlace de evidencia por etapa.</p>
+                    </div>
+                </div>
+            </article>
+            <div class="project-grid">
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--services" aria-hidden="true"><div class="service-diagram"><span class="diagram-node node-auth">AUTH</span><span class="diagram-node node-api">API</span><span class="diagram-node node-data">DATA</span><span class="diagram-node node-jwt">JWT</span><i class="diagram-join"></i></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="Backend">Backend</p>
+                        <h3 data-en="Microservices system">Sistema de microservicios</h3>
+                        <p class="project-description" data-en="I worked on JWT authentication and reactive communication with WebClient and WebFlux for a Java and Spring Boot system that manages beneficiaries, authorizations, and payments.">Trabajé en la autenticación JWT y la comunicación reactiva con WebClient y WebFlux para un sistema en Java y Spring Boot que gestiona beneficiarios, autorizaciones y pagos.</p>
+                        <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>WebFlux</li><li>JPA</li><li>JWT</li><li>MySQL</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Key features">Características principales</h4>
+                                <ul><li data-en="Authentication and authorization with JWT and Spring Security">Autenticación y autorización con JWT y Spring Security</li><li data-en="Interservice communication with WebClient">Comunicación entre microservicios con WebClient</li><li data-en="Reactive programming with WebFlux">Programación reactiva con WebFlux</li><li data-en="Beneficiary and authorization management">Gestión de beneficiarios y autorizaciones</li><li data-en="PDF uploads and downloads">Subida y descarga de documentos PDF</li><li data-en="Distributed validation and error handling">Validación y manejo de errores distribuidos</li></ul>
                             </div>
-                        </a>
-                        <a href="https://github.com/benjazJJ" target="_blank" class="contact-method">
-                            <i class="fab fa-github"></i>
-                            <div>
-                                <h4>GitHub</h4>
-                                <p>github.com/benjazJJ</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--stream" aria-hidden="true"><div class="stream-chart"><i style="--bar:19%"></i><i style="--bar:30%"></i><i style="--bar:25%"></i><i style="--bar:42%"></i><i style="--bar:35%"></i><i style="--bar:58%"></i><i style="--bar:64%"></i><i style="--bar:54%"></i><i style="--bar:74%"></i><i style="--bar:66%"></i><i style="--bar:85%"></i><i style="--bar:77%"></i><i style="--bar:97%"></i><i style="--bar:89%"></i></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="Big Data">Big Data</p>
+                        <h3 data-en="Real-time Big Data platform">Plataforma Big Data en tiempo real</h3>
+                        <p class="project-description" data-en="I worked on the data pipeline for an electronic components auction platform, from ingesting and normalizing events in Google Cloud to visualizing them in Looker Studio.">Trabajé en el flujo de datos de una plataforma de subastas de componentes electrónicos, desde la ingesta y normalización de eventos en Google Cloud hasta el dashboard en Looker Studio.</p>
+                        <ul class="tags"><li>Google Cloud</li><li>Pub/Sub</li><li>Dataflow</li><li>BigQuery</li><li>Looker Studio</li><li>Cloud Run</li><li>Python</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Implemented architecture">Arquitectura implementada</h4>
+                                <ul><li data-en="Webhook → Google Cloud Pub/Sub → Dataflow → BigQuery → Looker Studio">Webhook → Google Cloud Pub/Sub → Dataflow → BigQuery → Looker Studio</li><li data-en="Real-time event processing">Procesamiento de eventos en tiempo real</li><li data-en="Data transformation and normalization">Transformación y normalización de datos</li><li data-en="Dataflow streaming pipelines">Pipelines de Dataflow para streaming</li><li data-en="Interactive dashboard built with Looker Studio">Dashboard interactivo con Looker Studio</li><li data-en="Sales and trend analysis">Análisis de ventas y tendencias</li></ul>
                             </div>
-                        </a>
+                        </details>
                     </div>
-                </div>
-                <div class="contact-cta">
-                    <div class="cta-card">
-                        <i class="fas fa-rocket"></i>
-                        <h3>Listo para trabajar</h3>
-                        <p>Busco oportunidades para crecer profesionalmente y contribuir a proyectos interesantes</p>
-                        <ul class="cta-list">
-                            <li><i class="fas fa-check"></i> Automatización & RPA</li>
-                            <li><i class="fas fa-check"></i> Machine Learning & IA</li>
-                            <li><i class="fas fa-check"></i> Desarrollo Backend</li>
-                            <li><i class="fas fa-check"></i> Cloud Computing & Big Data</li>
-                            <li><i class="fas fa-check"></i> Gestión de Proyectos Scrum</li>
-                        </ul>
+                </article>
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--pipeline" aria-hidden="true"><div class="pipeline-diagram"><span data-en="Build">Compilar</span><i></i><span data-en="Scan">Analizar</span><i></i><span data-en="Deploy">Desplegar</span></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="DevSecOps">DevSecOps</p>
+                        <h3 data-en="CI/CD pipeline with integrated security">Pipeline CI/CD con seguridad integrada</h3>
+                        <p class="project-description" data-en="I integrated vulnerability scanning with OWASP ZAP into a Jenkins and Docker pipeline. I worked on remediating SQL vulnerabilities and monitoring with Grafana.">Integré análisis de vulnerabilidades con OWASP ZAP en un pipeline de Jenkins y Docker. Trabajé en la corrección de vulnerabilidades SQL y el monitoreo con Grafana.</p>
+                        <ul class="tags"><li>Jenkins</li><li>Docker</li><li>OWASP ZAP</li><li>Flask</li><li>SQLite</li><li>Grafana</li><li>Python</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Implementation">Implementación</h4>
+                                <ul><li data-en="Jenkins configuration with automated pipelines">Configuración de Jenkins con pipelines automatizados</li><li data-en="Docker container integration">Integración de Docker para contenedores</li><li data-en="Security analysis with OWASP ZAP">Análisis de seguridad con OWASP ZAP</li><li data-en="Identification and remediation of SQL vulnerabilities">Identificación y corrección de vulnerabilidades SQL</li><li data-en="Parameterized queries">Implementación de consultas parametrizadas</li><li data-en="Monitoring with Grafana">Monitorización con Grafana</li></ul>
+                            </div>
+                        </details>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="availability-badge">
-                    <span class="pulse-dot"></span>
-                    <span>Disponible para trabajar</span>
-                </div>
-            </div>
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <span class="logo">&lt;BP/&gt;</span>
-                    <p>Especializado en Automatización, RPA, Machine Learning y desarrollo de software moderno</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Navegación</h4>
-                        <ul>
-                            <li><a href="#inicio">Inicio</a></li>
-                            <li><a href="#sobre-mi">Sobre mí</a></li>
-                            <li><a href="#proyectos">Proyectos</a></li>
-                            <li><a href="#contacto">Contacto</a></li>
-                        </ul>
+                </article>
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--model" aria-hidden="true"><div class="model-diagram"><i></i><i></i><i></i><i></i></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="Architecture">Arquitectura</p>
+                        <h3 data-en="Software architecture design">Diseño de arquitectura de software</h3>
+                        <p class="project-description" data-en="I designed and documented the architecture of a business management system with UML and the 4+1 model. I modeled its production, inventory, quality, and IoT modules.">Diseñé y documenté la arquitectura de un sistema de gestión empresarial con UML y el modelo 4+1. Modelé módulos de producción, inventario, calidad e IoT.</p>
+                        <ul class="tags"><li>UML</li><li>StarUML</li><li data-en="4+1 Model">Modelo 4+1</li><li data-en="Design Patterns">Patrones de Diseño</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Diagrams created">Diagramas desarrollados</h4>
+                                <ul><li data-en="Use case, class, and sequence diagrams">Casos de uso, clases y secuencia</li><li data-en="Communication and activity diagrams">Diagramas de comunicación y actividad</li><li data-en="Component and package diagrams">Diagramas de componentes y paquetes</li><li data-en="Infrastructure and entity–relationship diagrams">Infraestructura y entidad-relación</li><li data-en="IoT, production, inventory, and quality modules">Módulos: IoT, Producción, Inventario, Calidad</li><li data-en="Security and user access control">Seguridad y control de usuarios</li></ul>
+                            </div>
+                        </details>
                     </div>
-                    <div class="footer-column">
-                        <h4>Especialidades</h4>
-                        <ul>
-                            <li>Automatización & RPA</li>
-                            <li>Machine Learning</li>
-                            <li>Java & Spring Boot</li>
-                            <li>Cloud & Big Data</li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Social</h4>
-                        <div class="social-links">
-                            <a href="https://github.com/benjazJJ" target="_blank" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" title="LinkedIn">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <a href="mailto:be.palmap@duocuc.cl" title="Email">
-                                <i class="fas fa-envelope"></i>
-                            </a>
+                </article>
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--mobile" aria-hidden="true"><div class="device"><i></i><b>StoreFit</b><div class="device-grid"><span></span><span></span><span></span><span></span></div></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="Mobile">Mobile</p>
+                        <h3 data-en="StoreFit · Android e-commerce">StoreFit · E-commerce en Android</h3>
+                        <p class="project-description" data-en="On this team-built Android store, I worked on catalog stock, unit tests, and building the signed APK. The app uses Kotlin and connects to backend microservices.">En esta tienda Android desarrollada en equipo, trabajé en el stock del catálogo, las pruebas unitarias y la generación del APK firmado. La app usa Kotlin y se conecta a microservicios.</p>
+                        <ul class="tags"><li>Kotlin</li><li>Android Studio</li><li data-en="Microservices">Microservicios</li><li>REST API</li><li>Java Backend</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Key features">Características principales</h4>
+                                <ul><li data-en="Native Android development with Kotlin">Desarrollo nativo Android con Kotlin</li><li data-en="Integration with a microservices architecture">Integración con arquitectura de microservicios</li><li data-en="Product catalog with search and filters">Catálogo de productos con búsqueda y filtros</li><li data-en="Shopping cart and order management">Carrito de compras y gestión de pedidos</li><li data-en="Authentication and user profiles">Autenticación y perfiles de usuario</li><li data-en="REST API consumption from the mobile app">Consumo de APIs REST desde la app móvil</li></ul>
+                            </div>
+                        </details>
+                        <div class="project-links">
+                            <a class="text-link repository" href="https://github.com/benjazJJ/AppStorefit_Grupo1" target="_blank" rel="noopener" data-en="Android source">Código Android</a>
+                            <a class="text-link repository" href="https://github.com/benjazJJ/MicroserviciosStorefit" target="_blank" rel="noopener" data-en="Backend source">Código backend</a>
+                            <a class="text-link repository" href="https://github.com/benjazJJ/AppStorefit_Grupo1/blob/main/app/release/app-release.apk" target="_blank" rel="noopener" data-en="Android APK">APK de Android</a>
                         </div>
                     </div>
+                </article>
+                <article class="project-card" data-reveal>
+                    <div class="project-art project-art--neural" aria-hidden="true"><div class="pixel-matrix"><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.25"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i></div></div>
+                    <div class="project-body">
+                        <p class="project-category" data-en="Machine Learning">Machine Learning</p>
+                        <h3 data-en="Perceptron image classifier">Clasificador de imágenes con perceptrón</h3>
+                        <p class="project-description" data-en="I built a perceptron from scratch in Python to classify images. I prepared the data, trained the model, and evaluated its accuracy in Google Colab.">Implementé un perceptrón desde cero en Python para clasificar imágenes. Preparé los datos, entrené el modelo y evalué su precisión en Google Colab.</p>
+                        <ul class="tags"><li>Python</li><li>Machine Learning</li><li data-en="Perceptron">Perceptrón</li><li>Google Colab</li><li>NumPy</li><li data-en="Classification">Clasificación</li></ul>
+                        <details class="project-details">
+                            <summary><span data-en="Technical details">Detalles técnicos</span><span class="plus" aria-hidden="true"></span></summary>
+                            <div class="details-body">
+                                <h4 data-en="Implementation">Implementación</h4>
+                                <ul><li data-en="Perceptron built from scratch in Python">Desarrollo de perceptrón desde cero en Python</li><li data-en="Image processing and normalization">Procesamiento y normalización de imágenes</li><li data-en="Model training and validation">Entrenamiento y validación del modelo</li><li data-en="Accuracy metrics evaluation">Evaluación de métricas de precisión</li><li data-en="Visualization of results and confusion matrices">Visualización de resultados y matrices de confusión</li><li data-en="Interactive Google Colab notebooks">Desarrollo en Google Colab con notebooks interactivos</li></ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+            </div>
+            <div class="github-band" id="github" data-reveal>
+                <p data-en="More projects and contributions on GitHub">Más proyectos y contribuciones en GitHub</p>
+                <a class="button button-secondary" href="https://github.com/benjazJJ" target="_blank" rel="noopener" data-en="View GitHub profile">Ver perfil de GitHub</a>
+            </div>
+        </section>
+
+        <section id="sobre-mi" class="section container" aria-labelledby="about-title" tabindex="-1">
+            <div class="about-layout">
+                <div class="section-heading" data-reveal><h2 id="about-title" data-en="About me">Sobre mí</h2></div>
+                <div class="about-copy" data-reveal>
+                    <p class="about-lead" data-en="I’m 20, and my primary focus is process automation with RPA. I’m interested in using AI and software development to reduce manual work and improve business operations.">Tengo 20 años y mi especialidad es la automatización de procesos con RPA. Me interesa aplicar la IA y el desarrollo de software para reducir el trabajo manual y mejorar las operaciones empresariales.</p>
+                    <p data-en="During my studies, I’ve worked with machine learning, deep learning, backend development, cloud computing, big data, BPM, and Scrum project management. I’ve used Python, Java, Spring Boot, Google Cloud, and UML on automation, AI, and software projects.">Durante mi formación he trabajado con Machine Learning, Deep Learning, backend, Cloud Computing, Big Data, BPM y gestión de proyectos con Scrum. He usado Python, Java, Spring Boot, Google Cloud y UML en proyectos de automatización, IA y software.</p>
+                    <p data-en="I’m responsible and persistent. I enjoy learning and building applications that solve concrete problems.">Soy responsable y perseverante. Disfruto aprender y construir aplicaciones que resuelvan problemas concretos.</p>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="current-year">2024</span> Benjamín Palma. Todos los derechos reservados.</p>
-                <p>Desarrollado con <i class="fas fa-heart"></i> y mucho <i class="fas fa-coffee"></i></p>
+            <div id="habilidades" class="expertise" aria-labelledby="expertise-title" tabindex="-1">
+                <h3 id="expertise-title" data-reveal data-en="Areas of expertise">Áreas de especialización</h3>
+                <div class="expertise-grid">
+                    <article><h4 data-en="Automation &amp; RPA">Automatización &amp; RPA</h4><p data-en="Business process automation with RPA and BPM to streamline operations and reduce repetitive tasks.">Automatización de procesos empresariales con RPA y BPM para optimizar operaciones y reducir tareas repetitivas.</p></article>
+                    <article><h4 data-en="Machine Learning &amp; Deep Learning">Machine Learning &amp; Deep Learning</h4><p data-en="AI models, neural networks, and predictive solutions with Python and ML frameworks.">Modelos de IA, redes neuronales y soluciones predictivas con Python y frameworks de ML.</p></article>
+                    <article><h4 data-en="Backend development">Desarrollo backend</h4><p data-en="REST APIs, microservices, and backend applications with Java and Spring Boot.">APIs REST, microservicios y aplicaciones backend con Java y Spring Boot.</p></article>
+                    <article><h4 data-en="Cloud Computing &amp; Big Data">Cloud Computing &amp; Big Data</h4><p data-en="Google Cloud architectures and real-time data processing with Pub/Sub, Dataflow, and BigQuery.">Arquitecturas en Google Cloud y procesamiento en tiempo real con Pub/Sub, Dataflow y BigQuery.</p></article>
+                    <article><h4 data-en="Project management &amp; Scrum">Gestión de proyectos &amp; Scrum</h4><p data-en="Project planning and management with agile methods, Scrum, and organization tools.">Planificación y gestión de proyectos con metodologías ágiles, Scrum y herramientas de organización.</p></article>
+                    <article><h4 data-en="Architecture &amp; UML modeling">Arquitectura y modelado UML</h4><p data-en="Software architecture design and documentation with UML, BPM, and design patterns.">Diseño y documentación de arquitecturas de software con UML, BPM y patrones de diseño.</p></article>
+                </div>
             </div>
+        </section>
+
+        <section id="experiencia" class="section container" aria-labelledby="experience-title" tabindex="-1">
+            <div class="section-heading" data-reveal><h2 id="experience-title" data-en="Technical experience">Experiencia técnica</h2></div>
+            <div class="timeline" data-reveal>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Primary specialization">Especialización principal</p><h3 data-en="Automation &amp; RPA">Automatización &amp; RPA</h3></div>
+                    <div><p data-en="RPA solutions, web automation with Selenium, and BPM modeling to streamline workflows and reduce manual operations.">Desarrollo de soluciones RPA, automatización web con Selenium y modelado BPM para optimizar flujos de trabajo y reducir operaciones manuales.</p><ul class="tags"><li>RPA</li><li>Selenium</li><li>Python Automation</li><li>BPM</li></ul></div>
+                </article>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Artificial intelligence projects">Proyectos de inteligencia artificial</p><h3 data-en="Machine Learning &amp; AI">Machine Learning e IA</h3></div>
+                    <div><p data-en="Development of machine learning and deep learning models for predictive analytics with Python and ML frameworks.">Desarrollo de modelos de Machine Learning y Deep Learning para análisis predictivo con Python y frameworks de ML.</p><ul class="tags"><li>Machine Learning</li><li>Deep Learning</li><li>Python</li><li>TensorFlow</li></ul></div>
+                </article>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Android applications">Aplicaciones Android</p><h3 data-en="Mobile development">Desarrollo móvil</h3></div>
+                    <div><p data-en="Native Kotlin app development in Android Studio, integrated with microservices and REST APIs.">Desarrollo de aplicaciones nativas en Kotlin con Android Studio, integradas con microservicios y APIs REST.</p><ul class="tags"><li>Kotlin</li><li>Android Studio</li><li>REST APIs</li><li>Mobile Development</li></ul></div>
+                </article>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Academic and technical projects">Proyectos académicos y técnicos</p><h3 data-en="Backend development">Desarrollo backend</h3></div>
+                    <div><p data-en="Backend applications with Java and Spring Boot, microservices, REST APIs, JWT authentication, and reactive communication.">Aplicaciones backend con Java y Spring Boot, microservicios, APIs REST, autenticación JWT y comunicación reactiva.</p><ul class="tags"><li>Java</li><li>Spring Boot</li><li data-en="Microservices">Microservicios</li><li>WebFlux</li></ul></div>
+                </article>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Data processing projects">Proyectos de procesamiento de datos</p><h3 data-en="Cloud Computing &amp; Big Data">Cloud Computing &amp; Big Data</h3></div>
+                    <div><p data-en="Design and implementation of GCP architectures and real-time data processing with Pub/Sub, Dataflow, and BigQuery.">Diseño e implementación de arquitecturas en GCP y procesamiento de datos en tiempo real con Pub/Sub, Dataflow y BigQuery.</p><ul class="tags"><li>Google Cloud</li><li>BigQuery</li><li>Dataflow</li><li>Streaming</li></ul></div>
+                </article>
+                <article class="timeline-item">
+                    <div><p class="timeline-label" data-en="Agile methodologies">Metodologías ágiles</p><h3 data-en="Project management">Gestión de proyectos</h3></div>
+                    <div><p data-en="Scrum planning, UML modeling, and software architecture documentation.">Planificación con Scrum, modelado UML y documentación de arquitecturas de software.</p><ul class="tags"><li>Scrum</li><li>UML</li><li>BPM</li><li>Agile</li></ul></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="tecnologias" class="section container" aria-labelledby="stack-title" tabindex="-1">
+            <div class="section-heading" data-reveal><h2 id="stack-title" data-en="Technology stack">Stack tecnológico</h2></div>
+            <div class="toolbox" data-reveal>
+                <h3><span class="stack-icon" style="--icon-index: 0" aria-hidden="true"></span><span data-en="Core languages and frameworks">Lenguajes y frameworks principales</span></h3>
+                <ul class="primary-tools tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>Kotlin</li><li>Spring Boot</li><li>React</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul>
+            </div>
+            <div class="tech-grid" data-reveal>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 1" aria-hidden="true"></span><span data-en="Automation &amp; RPA">Automatización &amp; RPA</span></h3><ul class="tags"><li>RPA</li><li>Selenium</li><li>BPM</li><li>Process Mining</li><li>Workflow</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 2" aria-hidden="true"></span><span data-en="Machine Learning &amp; AI">Machine Learning e IA</span></h3><ul class="tags"><li>ML</li><li>Deep Learning</li><li>TensorFlow</li><li>NumPy</li><li>Neural Networks</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 3" aria-hidden="true"></span><span data-en="Backend &amp; frameworks">Backend y frameworks</span></h3><ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>WebFlux</li><li>JPA/Hibernate</li><li>JWT</li><li data-en="Microservices">Microservicios</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 4" aria-hidden="true"></span><span data-en="Frontend development">Desarrollo frontend</span></h3><ul class="tags"><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Responsive Design</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 5" aria-hidden="true"></span><span data-en="Mobile development">Desarrollo móvil</span></h3><ul class="tags"><li>Android Studio</li><li>Kotlin</li><li>REST APIs</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 6" aria-hidden="true"></span><span data-en="Cloud &amp; Big Data">Cloud &amp; Big Data</span></h3><ul class="tags"><li>Google Cloud</li><li>BigQuery</li><li>Pub/Sub</li><li>Dataflow</li><li>Looker Studio</li><li>Cloud Run</li></ul></article>
+                <article class="tech-card">
+                    <h3><span class="stack-icon" style="--icon-index: 3" aria-hidden="true"></span><span data-en="AWS &amp; infrastructure">AWS e infraestructura</span></h3>
+                    <ul class="tags">
+                        <li>AWS</li><li>Amazon EC2</li><li>AWS IAM</li><li>VPS</li>
+                        <li data-en="Linux virtual machines">Máquinas virtuales Linux</li>
+                    </ul>
+                </article>
+                <article class="tech-card">
+                    <h3><span class="stack-icon" style="--icon-index: 7" aria-hidden="true"></span><span data-en="Cybersecurity">Ciberseguridad</span></h3>
+                    <ul class="tags">
+                        <li data-en="Penetration testing">Pentesting</li>
+                        <li data-en="Vulnerability analysis">Análisis de vulnerabilidades</li>
+                        <li data-en="SQL injection">Inyección SQL</li>
+                        <li>OWASP ZAP</li>
+                    </ul>
+                </article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 1" aria-hidden="true"></span><span data-en="DevOps &amp; DevSecOps">DevOps &amp; DevSecOps</span></h3><ul class="tags"><li>Docker</li><li>Jenkins</li><li>Grafana</li><li>Git</li><li>CI/CD</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 8" aria-hidden="true"></span><span data-en="Management &amp; methodologies">Gestión y metodologías</span></h3><ul class="tags"><li>Scrum</li><li>Agile</li><li>UML</li><li>BPM</li><li data-en="Project Management">Gestión de Proyectos</li></ul></article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 9" aria-hidden="true"></span><span data-en="Tools">Herramientas</span></h3><ul class="tags"><li>VS Code</li><li>Postman</li><li>StarUML</li><li>MySQL</li><li>Google Colab</li><li>GitHub</li></ul></article>
+            </div>
+        </section>
+
+        <section id="contacto" class="section container" aria-labelledby="contact-title" tabindex="-1">
+            <div class="contact-panel" data-reveal>
+                <div>
+                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration!">¡Disponible para colaborar!</span></p>
+                    <h2 id="contact-title" data-en="Let’s talk">Hablemos</h2>
+                    <p class="contact-copy" data-en="I’m looking for projects where I can keep learning and contribute in automation, AI, backend, cloud, or Scrum project management.">Busco proyectos donde pueda seguir aprendiendo y aportar en automatización, IA, backend, cloud o gestión de proyectos con Scrum.</p>
+                    <p class="contact-copy" data-en="Email me for more information or to request a copy of my CV.">Para más información o para solicitar mi CV, escríbeme por correo electrónico.</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:bpalma414@gmail.com"><span data-en="Email">Correo</span><span>bpalma414@gmail.com</span></a>
+                    <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Benjamín Palma</span></a>
+                    <a href="https://github.com/benjazJJ" target="_blank" rel="noopener"><span>GitHub</span><span>@benjazJJ</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">BP</span><span>Benjamín Palma</span></a>
+            <p>© <span id="current-year">2026</span> Benjamín Palma. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+            <a href="#inicio" class="text-link" data-en="Back to top">Volver arriba</a>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
