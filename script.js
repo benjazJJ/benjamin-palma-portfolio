@@ -290,7 +290,7 @@ if (window.Effects) {
     }
 
     hero.addEventListener('pointermove', event => {
-        if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+        if (event.buttons || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
         const bounds = hero.getBoundingClientRect();
         shift((.5 - event.clientX / bounds.width) * 30, (.5 - (event.clientY - bounds.top) / bounds.height) * 24);
     });
