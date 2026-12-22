@@ -106,6 +106,8 @@ for (const button of languageButtons) {
         transitionPreference(() => {
             const top = anchor?.getBoundingClientRect().top;
             setLanguage(language);
+            renderDial();
+            updateProjectCount();
             if (atEnd) window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
             else if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
             updateIndicator();
@@ -533,3 +535,106 @@ function drawStars() {
 drawStars();
 if ('ResizeObserver' in window) new ResizeObserver(drawStars).observe(hero);
 else window.addEventListener('resize', drawStars);
+
+// The dial links to the original cards, including when a filter was active.
+const dial = document.querySelector('.project-dial');
+const dialLink = dial.querySelector('a');
+const [previousProject, nextProject] = dial.querySelectorAll('button');
+const cards = [...document.querySelectorAll('.project-card')];
+const filters = document.querySelector('.project-filters');
+const filterButtons = filters.querySelectorAll('button');
+const grid = document.querySelector('.project-grid');
+// Leave a 5% margin at both ends of the 100-unit orbit.
+const pinStep = 90 / Math.max(1, cards.length - 1);
+hero.style.setProperty('--pin-step', pinStep);
+let selectedProject = 0;
+
+function renderDial() {
+    const card = cards[selectedProject];
+    const number = n => String(n).padStart(2, '0');
+    dialLink.href = '#' + card.id;
+    dial.querySelector('.dial-index').textContent = number(selectedProject + 1) + ' / ' + number(cards.length);
+    dial.querySelector('.dial-name').textContent = card.getAttribute('data-title-' + root.lang);
+    hero.style.setProperty('--planet-hue', card.dataset.hue + 'deg');
+    hero.style.setProperty('--pin', -5 - pinStep * selectedProject);
+}
+
+function turnDial(direction) {
+    selectedProject = (selectedProject + direction + cards.length) % cards.length;
+    renderDial();
+    if (!reducedMotion.matches && dialLink.animate) {
+        dialLink.animate([{ opacity: .3, translate: (direction * 9) + 'px 0' }, { opacity: 1, translate: '0 0' }],
+            { duration: 250, easing: 'ease-out' });
+    }
+}
+
+previousProject.addEventListener('click', () => turnDial(-1));
+nextProject.addEventListener('click', () => turnDial(1));
+dial.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        turnDial(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+});
+renderDial();
+dial.hidden = false;
+
+function updateProjectCount() {
+    const count = cards.filter(card => !card.hidden).length;
+    const noun = root.lang === 'es' ? 'proyecto' : 'project';
+    filters.querySelector('.project-total').textContent = count + ' ' + noun + (count === 1 ? '' : 's');
+}
+
+function filterProjects(area) {
+    for (const button of filterButtons) button.setAttribute('aria-pressed', button.dataset.filter === area);
+    for (const card of cards) card.hidden = area !== 'all' && card.dataset.area !== area;
+    grid.dataset.filter = area;
+    updateProjectCount();
+    requestScrollRender();
+}
+
+for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        filterProjects(button.dataset.filter);
+        if (!reducedMotion.matches && grid.animate) {
+            const results = button.dataset.filter === 'rpa' || button.dataset.filter === 'all' ? cards[0] : grid;
+            results.animate([{ opacity: .45, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+                { duration: 280, easing: 'ease-out' });
+        }
+    });
+}
+dialLink.addEventListener('click', () => {
+    if (cards[selectedProject].hidden) filterProjects('all');
+});
+window.addEventListener('hashchange', () => {
+    const target = cards.find(card => '#' + card.id === location.hash);
+    if (!target?.hidden) return;
+    filterProjects('all');
+    target.scrollIntoView();
+});
+updateProjectCount();
+filters.hidden = false;
+
+// Leave the original three-step diagram intact when scripting is unavailable.
+const processList = document.querySelector('.process');
+const notes = document.querySelector('.process-notes');
+const steps = [...processList.children].map((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...item.childNodes);
+    item.append(button);
+    button.addEventListener('click', () => showStage(index));
+    return button;
+});
+
+function showStage(index) {
+    processList.style.setProperty('--stage', index);
+    steps.forEach((button, i) => {
+        button.setAttribute('aria-pressed', i === index);
+        notes.children[i].setAttribute('aria-hidden', i !== index);
+    });
+}
+showStage(0);
+notes.hidden = false;

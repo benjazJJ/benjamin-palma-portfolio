@@ -94,7 +94,26 @@
                     </div>
                 </div>
                 <div class="hero-visual" aria-hidden="true">
-                    <div class="planet-axis"><img src="assets/orbita.webp" width="1402" height="1122" alt="" fetchpriority="high"></div>
+                    <div class="planet-axis">
+                        <img src="assets/orbita.webp" width="1402" height="1122" alt="" fetchpriority="high">
+                        <svg class="project-orbit" viewBox="0 0 1000 800" fill="none" stroke="currentColor" stroke-linecap="round">
+                            <path id="orbit-path" d="M92 598C135 768 938 534 946 287" pathLength="100"/>
+                            <use href="#orbit-path" class="orbit-stops"/>
+                            <use href="#orbit-path" class="orbit-pin"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="project-dial" role="group" aria-label="Explorar proyectos" data-en-label="Browse projects" hidden>
+                    <button type="button" aria-label="Proyecto anterior" data-en-label="Previous project">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                    </button>
+                    <a aria-live="polite" aria-atomic="true">
+                        <span class="dial-label"><span data-en="Project">Proyecto</span> <span class="dial-index"></span></span>
+                        <span class="dial-link"><span class="dial-name"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14M19 5 5 19"/></svg></span>
+                    </a>
+                    <button type="button" aria-label="Proyecto siguiente" data-en-label="Next project">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </button>
                 </div>
                 <a class="scroll-cue" href="#proyectos" aria-label="Bajar a proyectos" data-en-label="Scroll to projects">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
@@ -119,7 +138,15 @@
             <div class="section-heading">
                 <h2 id="projects-title" data-en="Featured projects">Proyectos destacados</h2>
             </div>
-            <article class="project-card featured-project" aria-labelledby="rpa-project-title">
+            <div class="project-filters" role="group" aria-label="Filtrar proyectos por área" data-en-label="Filter projects by field" hidden>
+                <button type="button" data-filter="all" aria-pressed="true" data-en="All">Todos</button>
+                <button type="button" data-filter="rpa" aria-pressed="false">RPA</button>
+                <button type="button" data-filter="dev" aria-pressed="false" data-en="Development">Desarrollo</button>
+                <button type="button" data-filter="data" aria-pressed="false" data-en="Data &amp; AI">Datos e IA</button>
+                <button type="button" data-filter="ops" aria-pressed="false">DevSecOps</button>
+                <span class="project-total" role="status"></span>
+            </div>
+            <article class="project-card featured-project" id="proyecto-testfire" tabindex="-1" data-area="rpa" data-title-es="RPA TestFire" data-title-en="RPA TestFire" data-hue="0" aria-labelledby="rpa-project-title">
                 <div class="project-body">
                     <p class="project-category" data-en="Automation · Team academic project">Automatización · Proyecto académico en equipo</p>
                     <h3 id="rpa-project-title" data-en="RPA TestFire">RPA TestFire</h3>
@@ -131,13 +158,18 @@
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-4-4m4 16H3l4 4M9 12l2 2 4-4"/></svg>
-                            <span data-en="Reconciliation">Conciliación</span>
+                            <span data-en="Matching">Conciliación</span>
                         </li>
                         <li>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>
                             <span data-en="Review">Revisión</span>
                         </li>
                     </ol>
+                    <div class="process-notes" aria-live="polite" hidden>
+                        <p data-en="The dispatcher bot extracts 100 transactions from the TestFire demo bank.">El robot encolador extrae 100 movimientos del banco de demostración TestFire.</p>
+                        <p data-en="Python checks the transactions and generates the Excel report. The dispatcher queues cases in PostgreSQL.">Python compara los movimientos y genera el informe en Excel. El encolador guarda los casos en PostgreSQL.</p>
+                        <p data-en="The processor sends discrepancies for human review and logs the responses.">El procesador envía las diferencias a revisión humana y registra la clasificación de las respuestas.</p>
+                    </div>
                     <details class="project-details featured-contribution">
                         <summary><span data-en="How the two Rocketbot bots work">Cómo funcionan los dos robots de Rocketbot</span><span class="plus" aria-hidden="true"></span></summary>
                         <p data-en="We worked together on both bots at every stage.">Trabajamos juntos en todas las etapas de ambos robots.</p>
@@ -171,7 +203,7 @@
                 </div>
             </article>
             <div class="project-grid">
-                <article class="project-card">
+                <article class="project-card" id="proyecto-microservicios" tabindex="-1" data-area="dev" data-title-es="Microservicios" data-title-en="Microservices" data-hue="32">
                     <div class="project-art project-art--services" aria-hidden="true"><div class="service-diagram"><span class="diagram-node node-auth">AUTH</span><span class="diagram-node node-api">API</span><span class="diagram-node node-data">DATA</span><span class="diagram-node node-jwt">JWT</span><i class="diagram-join"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Backend">Backend</p>
@@ -187,7 +219,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card" id="proyecto-big-data" tabindex="-1" data-area="data" data-title-es="Big Data" data-title-en="Big Data" data-hue="-24">
                     <div class="project-art project-art--stream" aria-hidden="true"><div class="stream-chart"><i style="--bar:19%"></i><i style="--bar:30%"></i><i style="--bar:25%"></i><i style="--bar:42%"></i><i style="--bar:35%"></i><i style="--bar:58%"></i><i style="--bar:64%"></i><i style="--bar:54%"></i><i style="--bar:74%"></i><i style="--bar:66%"></i><i style="--bar:85%"></i><i style="--bar:77%"></i><i style="--bar:97%"></i><i style="--bar:89%"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Big Data">Big Data</p>
@@ -203,7 +235,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card" id="proyecto-devsecops" tabindex="-1" data-area="ops" data-title-es="Pipeline CI/CD" data-title-en="CI/CD pipeline" data-hue="55">
                     <div class="project-art project-art--pipeline" aria-hidden="true"><div class="pipeline-diagram"><span data-en="Build">Compilar</span><i></i><span data-en="Scan">Analizar</span><i></i><span data-en="Deploy">Desplegar</span></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="DevSecOps">DevSecOps</p>
@@ -219,7 +251,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card" id="proyecto-arquitectura" tabindex="-1" data-area="dev" data-title-es="Arquitectura 4+1" data-title-en="4+1 architecture" data-hue="-42">
                     <div class="project-art project-art--model" aria-hidden="true"><div class="model-diagram"><i></i><i></i><i></i><i></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Architecture">Arquitectura</p>
@@ -235,7 +267,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card" id="proyecto-storefit" tabindex="-1" data-area="dev" data-title-es="StoreFit" data-title-en="StoreFit" data-hue="103">
                     <div class="project-art project-art--mobile" aria-hidden="true"><div class="device"><i></i><b>StoreFit</b><div class="device-grid"><span></span><span></span><span></span><span></span></div></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Mobile">Mobile</p>
@@ -256,7 +288,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="project-card">
+                <article class="project-card" id="proyecto-perceptron" tabindex="-1" data-area="data" data-title-es="Perceptrón" data-title-en="Perceptron" data-hue="-12">
                     <div class="project-art project-art--neural" aria-hidden="true"><div class="pixel-matrix"><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.25"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Machine Learning">Machine Learning</p>
@@ -378,6 +410,9 @@
         </section>
 
         <section id="contacto" class="section container" aria-labelledby="contact-title" tabindex="-1">
+            <div class="contact-sky" aria-hidden="true">
+                <div class="horizon"></div>
+            </div>
             <div class="contact-panel">
                 <div>
                     <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration">Disponible para colaborar</span></p>

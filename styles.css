@@ -387,10 +387,96 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     pointer-events: none;
     mix-blend-mode: screen;
 }
+.planet-axis { position: relative; filter: hue-rotate(var(--planet-hue, 0deg)); }
+.project-orbit { display: none; }
+.js .project-orbit {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    color: #93eee8;
+}
+.project-orbit > path { opacity: .24; stroke-width: 1.4; }
+.orbit-stops { stroke-width: 6; stroke-dasharray: .01 calc(var(--pin-step) - .01); stroke-dashoffset: -5; opacity: .65; }
+.orbit-pin {
+    stroke-width: 12;
+    stroke-dasharray: .01 101;
+    stroke-dashoffset: var(--pin);
+    filter: drop-shadow(0 0 7px currentColor);
+}
 .hero-visual img { display: block; width: 100%; height: auto; }
 [data-theme="light"] .hero-visual {
     mix-blend-mode: multiply;
     filter: invert(1) hue-rotate(180deg) saturate(.65);
+}
+
+/* Selector de proyectos bajo el planeta */
+.project-dial {
+    position: absolute;
+    bottom: clamp(2.25rem, 4.8vh, 3.65rem);
+    left: 75%;
+    transform: translateX(-50%);
+    width: min(19.5rem, 44%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+.project-dial button {
+    background: color-mix(in srgb, var(--header) 65%, transparent);
+    color: var(--body);
+    border: 1px solid var(--orbit);
+    border-radius: 50%;
+    width: 2.65rem;
+    height: 2.65rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+.project-dial svg {
+    width: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.project-dial a {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: .28rem;
+    padding: .25rem;
+    text-decoration: none;
+    line-height: 1.3;
+}
+.dial-label, .project-total {
+    color: var(--muted);
+    font: 500 .72rem/1.4 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.dial-index { color: var(--accent); }
+.dial-link {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    font: 600 1.02rem/1.3 var(--display);
+}
+.dial-link svg { width: .9rem; color: var(--accent); }
+.project-dial a:hover { color: var(--accent); }
+.project-dial button:hover { color: var(--accent); background: var(--surface-raised); border-color: var(--accent); }
+@media (max-width: 60rem) {
+    .project-dial { left: 78%; width: 42%; bottom: 3.6rem; }
+}
+@media (max-width: 42rem) {
+    .project-dial {
+        position: relative;
+        inset: auto;
+        transform: none;
+        width: min(100%, 20rem);
+        margin: -1.2rem auto 2.85rem;
+    }
 }
 
 .hero-light, .twinkles {
@@ -508,6 +594,47 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     font-weight: 690;
     letter-spacing: -.044em;
 }
+.project-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin: -.35rem 0 1.65rem;
+}
+.project-filters button {
+    border: 1px solid var(--orbit);
+    color: var(--body);
+    background: transparent;
+    border-radius: 2rem;
+    padding: .55rem 1rem;
+    font-size: .87rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.project-filters button:hover { color: var(--text); background: var(--surface-raised); }
+.project-filters button[aria-pressed="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--page);
+}
+.project-total { margin-left: auto; }
+.project-grid[data-filter="data"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-grid[data-filter="ops"] { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) {
+    .project-grid[data-filter="ops"] .project-card { display: grid; grid-template-columns: 38% 1fr; }
+    .project-grid[data-filter="ops"] .project-art { height: auto; border: none; border-right: 1px solid var(--line); }
+}
+@media (max-width: 48rem) {
+    .project-filters { gap: .45rem; margin-bottom: 1.25rem; }
+    .project-filters button { padding: .5rem .75rem; font-size: .8rem; }
+    .project-total { margin-left: .4rem; font-size: .66rem; }
+}
+@media (max-width: 34rem) {
+    .project-filters { display: grid; grid-template-columns: 1fr 1fr 1.12fr; }
+    .project-filters button { padding-inline: .2rem; }
+    .project-total { margin: 0; text-align: center; }
+    .project-grid[data-filter="data"] { grid-template-columns: minmax(0, 1fr); }
+}
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -574,6 +701,45 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     background: var(--surface-raised);
     border-radius: 50%;
 }
+
+.process:has(button) { margin-bottom: .75rem; }
+.process:has(button)::after {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    left: calc(100% / 6);
+    width: calc(100% * 2 / 3);
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(calc(var(--stage) / 2));
+    transform-origin: left;
+}
+.process li { z-index: 1; }
+.process button {
+    display: grid;
+    gap: .5rem;
+    justify-items: center;
+    cursor: pointer;
+    padding: 0 .12rem;
+    color: inherit;
+    border: none;
+    background: none;
+}
+.process button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
+.process button[aria-pressed="true"] svg {
+    color: var(--button-text);
+    background: var(--button);
+    box-shadow: 0 0 0 .3rem var(--accent-soft);
+}
+.process-notes {
+    color: var(--body);
+    font-size: .9rem;
+    line-height: 1.55;
+    display: grid;
+    align-items: start;
+}
+.process-notes p { grid-area: 1 / 1; }
+.process-notes p[aria-hidden="true"] { visibility: hidden; }
 
 .featured-contribution p, .evidence-trace p { margin-top: .2rem; color: var(--body); }
 .featured-roles {
@@ -978,17 +1144,82 @@ details[open] .plus::after { transform: scaleY(0); }
 .primary-tools li { padding: .38rem .7rem; color: var(--text); font-size: .9rem; }
 
 /* Contacto y pie */
+#contacto {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(10rem, 18vw, 19rem);
+}
+.contact-sky {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    left: 50%;
+    bottom: 0;
+    width: 100vw;
+    height: 100%;
+    transform: translateX(-50%);
+    overflow: clip;
+    background: radial-gradient(ellipse 65% 58% at 57% 100%, rgb(var(--art-cool) / 15%), transparent);
+}
+.contact-sky::before, .contact-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 24% 53%, var(--body) .7px, transparent 1.4px) 0 0 / 131px 97px,
+        radial-gradient(circle at 63% 11%, var(--muted) .6px, transparent 1px) 0 0 / 79px 109px,
+        radial-gradient(circle at 8% 60%, var(--accent) 1px, transparent 1.5px) 0 0 / 317px 227px;
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 14%) 50%, black 94%);
+}
+.contact-sky::after {
+    inset: auto auto clamp(4.2rem, 9vw, 9rem) 60%;
+    width: min(52vw, 36rem);
+    height: clamp(4rem, 9vw, 8rem);
+    transform: translate(-50%, 50%) rotate(2deg);
+    background: radial-gradient(ellipse, var(--accent-strong), rgb(var(--art-cool) / 20%) 22%, transparent 67%);
+    mask-image: none;
+}
+.horizon {
+    position: absolute;
+    top: calc(100% - clamp(4.2rem, 9vw, 9rem));
+    width: 150%;
+    left: -25%;
+    height: min(64vw, 64rem);
+    border-radius: 50%;
+    border-top: 1px solid var(--accent-strong);
+    background: linear-gradient(to bottom, var(--surface-raised), var(--page) clamp(4.2rem, 9vw, 9rem));
+    box-shadow: 0 -2px 5px rgb(var(--art-cool) / 42%), 0 -8px 28px rgb(var(--art-cool) / 22%),
+        0 -35px 100px rgb(var(--art-warm) / 15%), inset 0 5px 20px rgb(var(--art-cool) / 10%);
+}
+.horizon::before, .horizon::after {
+    content: "";
+    position: absolute;
+    inset: -1.65rem -4% 0;
+    border-top: 1px solid rgb(var(--art-cool) / 23%);
+    border-radius: inherit;
+    transform: rotate(-4deg);
+}
+.horizon::after { transform: rotate(3deg); inset: -2.7rem -2% 0; opacity: .55; }
 .contact-panel {
     display: grid;
     grid-template-columns: 1fr .82fr;
     align-items: center;
     gap: clamp(1.5rem, 6vw, 4rem);
-    padding: clamp(1.4rem, 5vw, 3.75rem);
-    border: 1px solid var(--line);
-    border-radius: 1.15rem;
-    background: radial-gradient(ellipse at 8% 0%, var(--accent-soft), transparent 72%), var(--surface);
 }
-.contact-panel h2 { margin: .9rem 0 .75rem; }
+.contact-panel h2 {
+    font-size: clamp(2.85rem, 7.5vw, 6.8rem);
+    line-height: 1.05;
+    margin: 1rem 0 1.35rem;
+}
+.contact-panel h2::after { content: "."; color: var(--accent); }
+.contact-links > a::after {
+    content: "";
+    width: .75rem;
+    aspect-ratio: 1;
+    background: var(--accent);
+    clip-path: polygon(0 88%, 72% 16%, 12% 16%, 12% 0, 100% 0, 100% 88%, 84% 88%, 84% 28%, 12% 100%);
+}
+.contact-links a { background: color-mix(in srgb, var(--surface) 74%, transparent); }
 .contact-copy { color: var(--body); }
 .contact-copy + .contact-copy { margin-top: .65rem; }
 .contact-links { display: grid; gap: .55rem; min-width: 0; }
@@ -1053,7 +1284,7 @@ details[open] .plus::after { transform: scaleY(0); }
             view-timeline: --intro;
             view-timeline-inset: var(--header-height) 0;
         }
-        .hero-visual img {
+        .hero-visual :is(img, .project-orbit) {
             transform-origin: 16% 44%;
             animation: approach linear both;
             animation-timeline: --intro;
@@ -1073,13 +1304,19 @@ details[open] .plus::after { transform: scaleY(0); }
             .hero-visual { width: 87%; padding-right: 28%; }
         }
         @media (max-width: 42rem) {
-            .hero-visual img {
+            .hero-visual :is(img, .project-orbit) {
                 transform-origin: center;
                 animation-name: approach-mobile;
                 animation-range: exit 30% exit 100%;
             }
             @keyframes approach-mobile { to { transform: scale(1.18); } }
         }
+        .horizon {
+            animation: sunrise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 16%;
+        }
+        @keyframes sunrise { from { translate: 0 1.5rem; opacity: .3; } }
         .project-card, .contact-panel, #proyectos .section-heading {
             animation: present linear both;
             animation-timeline: view();
@@ -1146,6 +1383,16 @@ details[open] .plus::after { transform: scaleY(0); }
         animation-duration: 340ms;
         animation-timing-function: ease-in-out;
     }
+    .planet-axis { transition: filter 620ms ease; }
+    .orbit-pin { transition: stroke-dashoffset 600ms var(--ease); }
+    .project-dial button, .project-filters button, .process button, .process button svg {
+        transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 260ms ease;
+    }
+    .project-dial button:active { transform: scale(.96); }
+    .process::after { transition: transform 380ms var(--ease); }
+    .contact-links > a::after { transition: transform 260ms var(--ease); }
+    .contact-links > a:hover::after { transform: translate(2px, -2px); }
+    .process-notes p[aria-hidden="false"] { animation: unfold 260ms var(--ease); }
     .header-inner::before {
         transition: inset 320ms var(--ease), border-radius 320ms var(--ease), box-shadow 320ms ease;
     }
@@ -1252,6 +1499,7 @@ details[open] .plus::after { transform: scaleY(0); }
     /* Reuse the home link so a floating control never covers mobile content. */
     .back-top, .compact .brand-mark:first-child { display: none; }
     .compact .up-arrow { display: block; }
+    html:not(.js) .site-header { position: relative; }
     .header-inner { flex-wrap: wrap; gap: .4rem 1rem; }
     .header-controls { margin-left: auto; }
     .menu-toggle { display: grid; }

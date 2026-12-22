@@ -13,7 +13,9 @@ Portafolio bilingüe de Benjamín Palma, desarrollador de RPA y backend. Incluye
 - La rueda del mouse desacelera al final de cada giro. Al invertir la dirección, hacer clic o usar el teclado, la inercia se interrumpe. Los gestos táctiles y el zoom mantienen el comportamiento del navegador.
 - En navegadores compatibles con las animaciones CSS vinculadas al desplazamiento, el planeta se acerca al bajar y las órbitas avanzan al recorrer la experiencia técnica. El contenido sigue disponible sin esos efectos.
 - El botón de pausa detiene el giro del planeta, los destellos y el efecto del cursor. Las animaciones del fondo se pausan al salir de la portada.
-- RPA TestFire incluye un esquema de conciliación, contadores con métricas documentadas y la captura original del informe. Los detalles de cada proyecto se pueden abrir con el teclado.
+- El selector bajo el planeta permite recorrer los siete proyectos con los botones o las flechas del teclado. El nombre enlaza directamente a la ficha seleccionada.
+- Los filtros agrupan los trabajos por área y muestran cuántos coinciden. Si un enlace directo apunta a una ficha oculta, se restablece la vista completa.
+- RPA TestFire permite explorar la extracción, la conciliación y la revisión humana paso a paso. Incluye contadores con métricas documentadas y la captura original del informe. Los detalles de cada proyecto se pueden abrir con el teclado.
 - En Contacto, el botón de copiar confirma la acción. Si el navegador bloquea el portapapeles, selecciona la dirección para copiarla manualmente.
 - La [vista previa para compartir](assets/portafolio.jpg) mide 1200 × 630 píxeles. Si cambia el dominio, actualiza las URL absolutas en `index.html`.
 - El sitio respeta la preferencia de reducir movimiento del sistema. Sin JavaScript quedan disponibles el contenido en español, los enlaces y los detalles técnicos.
