@@ -1,51 +1,27 @@
 # Portafolio Personal - Benjamín Palma
 
-Portafolio web profesional, moderno y minimalista desarrollado con HTML, CSS y JavaScript vanilla.
+Portafolio bilingüe de Benjamín Palma, desarrollador de RPA y backend. Incluye siete proyectos, un perfil técnico, experiencia, tecnologías y canales de contacto.
 
-**Sitio en vivo:** [benjazjj.github.io](https://benjazjj.github.io)
+**Sitio en vivo** · [benjamin-palma-portfolio.vercel.app](https://benjamin-palma-portfolio.vercel.app)
 
-Showcasing expertise in **Automatización & RPA**, **Machine Learning**, **Backend Development** (Java/Spring Boot), **Cloud Computing**, and **Big Data**.
+[Portada de escritorio](docs/escritorio.png) · [Portada móvil](docs/movil.png) · [Animaciones de los proyectos](docs/proyectos.gif)
 
-## 🚀 Características
+## Diseño y navegación
 
-- **Diseño moderno y profesional** con tema oscuro y paleta verde esmeralda
-- **Barra de progreso de scroll** que muestra el avance en la página
-- **Animaciones suaves** y efectos visuales atractivos (staggered, 3D tilt, parallax)
-- **Completamente responsive** - optimizado para móvil, tablet y escritorio
-- **Single Page Application** con navegación suave
-- **Optimizado para rendimiento** (throttling, Intersection Observer)
-- **Badge "Disponible para trabajar"** con efecto pulsante
-- **Código limpio y mantenible**
+- El sitio recuerda el idioma (español o inglés) y el tema (oscuro o claro) cuando el navegador permite el almacenamiento local.
+- El menú indica la sección visible y la línea superior muestra el avance de lectura. En pantallas pequeñas, la tecla Escape cierra el menú.
+- RPA TestFire incluye un esquema de conciliación, métricas documentadas y la captura original del informe. Los detalles de cada proyecto se pueden abrir con el teclado.
+- El sitio respeta la preferencia de reducir movimiento del sistema. Sin JavaScript quedan disponibles el contenido en español, los enlaces y los detalles técnicos.
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
+```text
+index.html       Contenido, traducciones y navegación
+styles.css       Temas, tipografía y diseño adaptable
+script.js        Preferencias, navegación, estrellas y animaciones
+assets/          Imágenes, fuentes, iconos y bibliotecas locales
+docs/            Capturas y GIF de demostración
 ```
-portfolio/
-│
-├── index.html          # Estructura HTML principal
-├── styles.css          # Estilos y diseño
-├── script.js           # Interactividad y animaciones
-└── README.md           # Este archivo
-```
-
-## 🎨 Tecnologías utilizadas
-
-- HTML5 semántico
-- CSS3 (Variables, Flexbox, Grid, Animations)
-- JavaScript ES6+ (Vanilla)
-- Font Awesome 6.4.0 (Iconos)
-
-## 🌟 Secciones incluidas
-
-1. **Hero** - Presentación con código animado
-2. **Sobre mí** - Información personal y estadísticas
-3. **Tecnologías** - Stack tecnológico organizado por categorías
-4. **Habilidades** - Áreas de especialización
-5. **Proyectos** - Proyectos destacados con detalles técnicos
-6. **Experiencia** - Timeline de experiencia técnica
-7. **GitHub** - Enlace al perfil
-8. **Contacto** - Métodos de contacto y CTA
-9. **Footer** - Enlaces y redes sociales
 
 ## 🎯 Cómo usar
 
@@ -86,133 +62,50 @@ Luego visita `http://localhost:8000` en tu navegador.
    - Modifica las descripciones de proyectos
    - Ajusta las tecnologías y habilidades
 
-### Cambiar colores
+### Ajustar el diseño
 
-2. **Edita `styles.css` (líneas 1-30):**
-   ```css
-   :root {
-       --accent-primary: #10b981;      /* Verde esmeralda */
-       --accent-secondary: #34d399;     /* Verde menta */
-       --accent-tertiary: #6ee7b7;      /* Verde claro */
-       /* Modifica estos valores para cambiar el tema */
-   }
-   ```
+En `styles.css`, modifica las variables de `:root` y `:root[data-theme="light"]`. Las variables `--accent`, `--text`, `--body`, `--page` y `--surface` controlan los colores principales.
 
-### Agregar nuevos proyectos
+Para agregar proyectos, duplica un `article.project-card` de `.project-grid`. Conserva el texto en español y coloca la traducción en `data-en` sobre cada elemento de texto. Usa `data-en-label` para traducir los nombres accesibles.
 
-3. **Copia y pega una tarjeta de proyecto en `index.html`:**
-   ```html
-   <div class="project-card">
-       <!-- Contenido del proyecto -->
-   </div>
-   ```
+## Recursos y movimiento
 
-### Agregar nuevas tecnologías
+La página carga todos los recursos localmente. Las familias Space Grotesk y Manrope proceden de [Fontsource](https://fontsource.org/). Los logotipos proceden de [Devicon](https://github.com/devicons/devicon). Sus licencias se encuentran en `assets/fonts` y `assets/icons`.
 
-4. **Agrega nuevos items en la sección de tecnologías:**
-   ```html
-   <div class="tech-item">
-       <i class="fab fa-nombre-icono"></i>
-       <span>Nombre Tecnología</span>
-   </div>
-   ```
+[Motion](https://github.com/motiondivision/motion) detecta la entrada de los diagramas en pantalla. [Anime.js](https://github.com/juliangarnier/anime) anima los elementos en secuencia y [Ola](https://github.com/franciscop/ola) interpola el desplazamiento de las estrellas según el puntero. [gifenc](https://github.com/mattdesl/gifenc) se utilizó para la vista previa de esta documentación. La web no descarga ese GIF.
 
-## 🔗 Enlaces importantes
+### Regenerar las bibliotecas de animación
 
-- **Font Awesome Icons:** https://fontawesome.com/icons
-- **Generador de gradientes:** https://cssgradient.io/
-- **Paleta de colores:** https://coolors.co/
+Este paso solo hace falta al actualizar `assets/vendor/effects.min.js`. En una carpeta de trabajo temporal, crea un archivo `effects.js` con estas exportaciones.
 
-## 📱 Responsive
+```js
+export { waapi } from "animejs/waapi";
+export { inView } from "motion";
+export { default as Ola } from "ola";
+```
 
-El portafolio es completamente responsive con breakpoints en:
-- **Desktop:** > 968px
-- **Tablet:** 768px - 968px
-- **Mobile:** < 768px
-- **Small Mobile:** < 480px
+Ejecuta los comandos en esa misma carpeta y copia el resultado y las licencias a `assets/vendor/`.
 
-## ⚡ Optimización
-
-- Uso de variables CSS para fácil mantenimiento
-- Throttling en eventos de scroll para mejor performance
-- Lazy loading de animaciones con Intersection Observer
-- Código JavaScript modular y optimizado
-
-## 🎭 Animaciones incluidas
-
-- **Barra de progreso de scroll** en la parte superior
-- Fade in/up al hacer scroll con staggered delay
-- Typing animation en el hero
-- Parallax effect en el fondo
-- Counter animation en estadísticas
-- Hover effects en tarjetas con overlay
-- 3D tilt effect en proyectos y skill cards
-- Smooth scroll navigation
-- Ripple effect en botones
-- Cursor glow effect (desktop)
-- Badge pulsante "Disponible para trabajar"
+```bash
+npm install animejs@5.1.0 motion@15.0.3 ola@1.2.2 esbuild@0.28.2
+npx esbuild effects.js --bundle --minify --global-name=Effects --outfile=effects.min.js
+```
 
 ## 📦 Despliegue
 
-### GitHub Pages
+### Vercel
 
-**IMPORTANTE:** Para un sitio de usuario personal, el repositorio debe llamarse exactamente `tuusuario.github.io`
-
-**Despliegue inicial:**
-
-```bash
-# Inicializa el repositorio
-git init
-git add .
-git commit -m "Initial commit"
-
-# Conecta con GitHub (reemplaza con tu usuario)
-git remote add origin https://github.com/tuusuario/tuusuario.github.io.git
-git branch -M main
-git push -u origin main
-```
-
-**Activar GitHub Pages:**
-
-1. Ve a tu repositorio en GitHub
-2. **Settings** > **Pages**
-3. En **Source**: selecciona **main** branch y carpeta **/ (root)**
-4. Click en **Save**
-5. Espera 1-2 minutos
-6. Tu sitio estará en: `https://tuusuario.github.io`
-
-**Actualizar el sitio:**
-
-```bash
-git add .
-git commit -m "Descripción de cambios"
-git push
-```
-
-GitHub Pages se actualizará automáticamente en unos minutos.
+El proyecto [benjamin-palma-portfolio](https://benjamin-palma-portfolio.vercel.app) está conectado a la rama `main` del [repositorio de GitHub](https://github.com/benjazJJ/benjamin-palma-portfolio). Cada actualización de esa rama genera un despliegue. El sitio es estático y se publica desde la raíz.
 
 ### Netlify
 
 1. Arrastra la carpeta del proyecto a [Netlify Drop](https://app.netlify.com/drop)
 2. Tu sitio se desplegará automáticamente
 
-### Vercel
-
-1. Instala Vercel CLI: `npm i -g vercel`
-2. En la carpeta del proyecto: `vercel`
-3. Sigue las instrucciones
-
 ## 🐛 Solución de problemas
 
-**Error 404 en GitHub Pages:**
-- El nombre del repositorio debe ser **exactamente** `tuusuario.github.io`
-- Ejemplo: `benjazjj.github.io` (no `benjamin-palma.github.io`)
-- Ve a Settings > Renombrar repositorio si es necesario
-- Después actualiza el remote: `git remote set-url origin https://github.com/tuusuario/tuusuario.github.io.git`
-
-**Los iconos no se muestran:**
-- Verifica tu conexión a Internet (Font Awesome se carga desde CDN)
-- Alternativamente, descarga Font Awesome localmente
+**Los iconos no se muestran**
+- Comprueba que la publicación incluye `assets/icons/` y `assets/stack-icons.png`.
 
 **Las animaciones no funcionan:**
 - Asegúrate de que JavaScript esté habilitado en tu navegador
@@ -251,7 +144,7 @@ Este proyecto es de uso libre. Puedes modificarlo y usarlo para tu propio portaf
 **Benjamín Palma**
 - Developer especializado en Automatización & RPA, Machine Learning, Backend (Java/Spring Boot), Cloud y Big Data
 - GitHub: [@benjazJJ](https://github.com/benjazJJ)
-- Sitio web: [benjazjj.github.io](https://benjazjj.github.io)
+- Sitio web: [benjamin-palma-portfolio.vercel.app](https://benjamin-palma-portfolio.vercel.app)
 
 ---
 

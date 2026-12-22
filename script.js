@@ -8,7 +8,7 @@ const languageGroup = document.querySelector('.language-switch');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const mobileLayout = matchMedia('(max-width: 53rem)');
+const mobileLayout = matchMedia('(max-width: 60rem)');
 
 const translations = [...document.querySelectorAll('[data-en]')].map(element => ({
     element,
@@ -26,12 +26,14 @@ const metadata = {
     es: {
         title: document.title,
         description: descriptionMeta.content,
-        theme: 'Modo claro'
+        light: 'Modo claro',
+        dark: 'Modo oscuro'
     },
     en: {
         title: 'Benjamín Palma | RPA & Backend Developer',
         description: 'Portfolio of Benjamín Palma, a developer specializing in automation, RPA, machine learning, backend development, and cloud computing.',
-        theme: 'Light mode'
+        light: 'Light mode',
+        dark: 'Dark mode'
     }
 };
 
@@ -51,14 +53,19 @@ function setLanguage(language) {
 
     document.title = metadata[language].title;
     descriptionMeta.content = metadata[language].description;
-    themeButton.setAttribute('aria-label', metadata[language].theme);
-    themeButton.title = metadata[language].theme;
+    updateThemeLabel();
+}
+
+function updateThemeLabel() {
+    const key = root.dataset.theme === 'light' ? 'dark' : 'light';
+    themeButton.title = metadata[root.lang][key];
+    themeButton.setAttribute('aria-label', themeButton.title);
 }
 
 function setTheme(theme) {
     root.dataset.theme = theme;
-    themeButton.setAttribute('aria-pressed', theme === 'light');
-    themeMeta.content = theme === 'light' ? '#fafafa' : '#0a0a0a';
+    updateThemeLabel();
+    themeMeta.content = theme === 'light' ? '#f7fafc' : '#060a0f';
 }
 
 setTheme(root.dataset.theme || 'dark');
@@ -67,6 +74,7 @@ if (root.dataset.preferredLanguage === 'en') setLanguage('en');
 for (const button of languageButtons) {
     button.addEventListener('click', () => {
         setLanguage(button.dataset.language);
+        requestScrollRender();
         savePreference('portfolio-language', button.dataset.language);
     });
 }
@@ -171,51 +179,66 @@ for (const details of document.querySelectorAll('.project-details')) {
     });
 }
 
-if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-        for (const { target, isIntersecting } of entries) {
-            if (!isIntersecting) continue;
-            target.classList.remove('awaiting-reveal');
-            target.classList.add('revealing');
-            revealObserver.unobserve(target);
-        }
-    }, { rootMargin: '0px 0px 24px 0px' });
-    const viewportBottom = window.innerHeight;
-    const offscreenElements = [...document.querySelectorAll('[data-reveal]')]
-        .filter(element => element.getBoundingClientRect().top >= viewportBottom);
-    for (const element of offscreenElements) {
-        element.classList.add('awaiting-reveal');
-        revealObserver.observe(element);
-    }
+// Animate only the diagrams. All project text stays readable on first paint.
+if (window.Effects && 'IntersectionObserver' in window && Element.prototype.animate) {
+    const { waapi, inView } = Effects;
+    const diagramParts = '.process li, .diagram-node, .stream-chart i, .pipeline-diagram span, .model-diagram i, .device-grid span, .pixel-matrix i';
+    inView('.project-art, .process', art => {
+        if (reducedMotion.matches) return;
+        const bars = art.querySelector('.stream-chart');
+        const parts = art.querySelectorAll(diagramParts);
+        const sequence = waapi.animate(parts, {
+            scale: [bars ? '1 0.15' : '0.8 0.8', '1 1'],
+            duration: 520,
+            delay: (_, index) => 300 * index / parts.length,
+            ease: 'out(3)',
+            persist: false
+        });
+        const stop = () => sequence.revert();
+        reducedMotion.addEventListener('change', stop, { once: true });
+        sequence.then(() => reducedMotion.removeEventListener('change', stop));
+    }, { amount: .25 });
 }
 
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-const orbit = document.querySelector('.orbit-scene');
-let orbitFrame = 0;
-
-hero.addEventListener('pointermove', event => {
-    if (orbitFrame || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
-    orbitFrame = requestAnimationFrame(() => {
-        orbitFrame = 0;
-        const bounds = hero.getBoundingClientRect();
-        orbit.style.setProperty('--shift-x', `${(event.clientX - bounds.left - bounds.width / 2) * .028}px`);
-        orbit.style.setProperty('--shift-y', `${(event.clientY - bounds.top - bounds.height / 2) * .036}px`);
-    });
-});
-hero.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(orbitFrame);
-    orbitFrame = 0;
-    orbit.style.removeProperty('--shift-x');
-    orbit.style.removeProperty('--shift-y');
-});
-
 const starfield = document.querySelector('.starfield');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+if (window.Effects) {
+    const duration = 450;
+    const offset = Effects.Ola({ x: 0, y: 0 }, duration);
+    let frame = 0;
+    let end = 0;
+
+    function moveStars(now) {
+        starfield.style.transform = `translate3d(${offset.x}px, ${offset.y}px, 0)`;
+        frame = now < end ? requestAnimationFrame(moveStars) : 0;
+    }
+
+    function shift(x, y) {
+        offset.set({ x, y });
+        end = performance.now() + duration;
+        if (!frame) frame = requestAnimationFrame(moveStars);
+    }
+
+    hero.addEventListener('pointermove', event => {
+        if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+        const bounds = hero.getBoundingClientRect();
+        shift((.5 - event.clientX / bounds.width) * 30, (.5 - (event.clientY - bounds.top) / bounds.height) * 24);
+    });
+    hero.addEventListener('pointerleave', () => {
+        if (finePointer.matches && !reducedMotion.matches) shift(0, 0);
+    });
+    reducedMotion.addEventListener('change', () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        offset.set({ x: 0, y: 0 }, 1);
+        starfield.style.removeProperty('transform');
+    });
+}
+
 const constellations = [
-    [[.02, .28], [.096, .20], [.143, .24], [.208, .115], [.262, .15]],
-    [[.53, .16], [.586, .11], [.649, .21], [.718, .17], [.785, .09]],
-    [[.785, .09], [.855, .19], [.93, .165], [.985, .27]],
-    [[.841, .80], [.9, .71], [.965, .76], [.994, .66]],
-    [[.037, .77], [.115, .84], [.194, .74], [.257, .82], [.327, .71]]
+    [[.002, .18], [.026, .12], [.048, .065], [.085, .018]],
+    [[.46, .33], [.48, .24], [.524, .21], [.54, .135], [.585, .09]],
+    [[.827, .775], [.873, .7], [.922, .717], [.958, .606], [.998, .58]]
 ];
 
 function seededRandom(seed) {
@@ -242,13 +265,14 @@ function drawStars() {
     starHeight = starfield.height = pixelHeight;
     context.scale(pixelWidth / width, pixelHeight / height);
 
-    const starColor = '142 142 142';
+    const starColor = '139 187 211';
     const random = seededRandom(9827);
-    const starCount = Math.round(75 + width / 7);
+    const starCount = Math.round(40 + width / 2.7);
     for (let index = 0; index < starCount; index++) {
         const x = random() * width;
         const y = random() * height;
-        const size = .35 + random() ** 3 * 1.1;
+        if (width < 960 && y < height * .62 && x < width * .78) continue;
+        const size = .3 + random() ** 5 * 1.05;
         const alpha = .18 + random() * .54;
         context.beginPath();
         context.fillStyle = `rgb(${starColor} / ${alpha})`;
@@ -256,9 +280,12 @@ function drawStars() {
         context.fill();
     }
 
-    context.strokeStyle = `rgb(${starColor} / .16)`;
+    context.strokeStyle = `rgb(${starColor} / .22)`;
     context.fillStyle = `rgb(${starColor} / .65)`;
-    for (const path of constellations) {
+    const paths = width > 960 ? constellations : [
+        [[.78, .12], [.84, .055], [.925, .082], [1, .03]]
+    ];
+    for (const path of paths) {
         context.beginPath();
         path.forEach(([x, y], index) => {
             if (index === 0) context.moveTo(x * width, y * height);
@@ -268,7 +295,7 @@ function drawStars() {
 
         for (const [x, y] of path) {
             context.beginPath();
-            context.arc(x * width, y * height, 1.15, 0, Math.PI * 2);
+            context.arc(x * width, y * height, 1.6, 0, Math.PI * 2);
             context.fill();
         }
     }

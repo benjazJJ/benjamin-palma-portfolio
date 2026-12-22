@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" content="#060a0f">
     <meta name="description" content="Portafolio de Benjamín Palma, desarrollador especializado en Automatización, RPA, Machine Learning, Backend y Cloud Computing.">
     <title>Benjamín Palma | Desarrollador RPA y Backend</title>
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
@@ -17,6 +17,7 @@
         } catch {}
     </script>
     <link rel="stylesheet" href="styles.css">
+    <script src="assets/vendor/effects.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -24,10 +25,11 @@
     <header class="site-header">
         <div class="scroll-progress" aria-hidden="true"></div>
         <div class="container header-inner">
-            <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">BP</span><span>Benjamín Palma</span></a>
+            <a class="brand" href="#inicio"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-32 22 22)"><circle cx="22" cy="22" r="13.8"/><path d="M8.5 17.7C-1 19 -1 24 8.5 25.6Q22 29 35.5 25.6C45 24 45 19 35.5 17.7"/></g><circle cx="36" cy="6" r="2" fill="currentColor"/></svg><span>Benjamín Palma</span></a>
             <nav class="site-nav" id="navegacion" aria-label="Navegación principal" data-en-label="Main navigation">
-                <a href="#sobre-mi" data-en="About">Sobre mí</a>
+                <a href="#inicio" data-en="Home">Inicio</a>
                 <a href="#proyectos" data-en="Projects">Proyectos</a>
+                <a href="#sobre-mi" data-en="About">Sobre mí</a>
                 <a href="#experiencia" data-en="Experience">Experiencia</a>
                 <a href="#tecnologias" data-en="Tech stack">Tecnologías</a>
                 <a href="#contacto" data-en="Contact">Contacto</a>
@@ -37,8 +39,11 @@
                     <button type="button" data-language="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
                     <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
                 </div>
-                <button class="icon-button theme-toggle" type="button" aria-label="Modo claro" title="Modo claro" aria-pressed="false" hidden>
-                    <span class="theme-icon" aria-hidden="true"></span>
+                <button class="icon-button theme-toggle" type="button" aria-label="Modo claro" title="Modo claro" hidden>
+                    <svg viewBox="0 0 24 24" class="theme-icon" aria-hidden="true">
+                        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+                        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                    </svg>
                 </button>
                 <button class="icon-button menu-toggle" type="button" aria-label="Menú" data-en-label="Menu" aria-controls="navegacion" aria-expanded="false" hidden>
                     <span class="menu-icon" aria-hidden="true"></span>
@@ -48,53 +53,78 @@
     </header>
 
     <main id="contenido" tabindex="-1">
-        <section id="inicio" class="hero" aria-labelledby="hero-title">
+        <section id="inicio" class="hero" tabindex="-1" aria-labelledby="hero-title">
             <canvas class="starfield" aria-hidden="true"></canvas>
             <div class="container hero-inner">
                 <div class="hero-copy">
-                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration!">¡Disponible para colaborar!</span></p>
-                    <h1 id="hero-title"><span>Benjamín</span> <span>Palma</span></h1>
-                    <p class="hero-role" data-en="Automation &amp; backend developer">Desarrollador de automatización &amp; backend</p>
-                    <p class="hero-description" data-en="I build automation, machine learning, and backend solutions with Java and Spring Boot. My work also spans cloud, big data, and DevSecOps.">Construyo soluciones de automatización, Machine Learning y backend con Java y Spring Boot. También trabajo con cloud, Big Data y DevSecOps.</p>
+                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration">Disponible para colaborar</span></p>
+                    <h1 id="hero-title"><span>Benjamín</span> <span>Palma<span class="name-dot" aria-hidden="true">.</span></span></h1>
+                    <p class="hero-role" data-en="RPA &amp; Backend Developer">Desarrollador RPA &amp; Backend</p>
+                    <p class="hero-description" data-en="I automate processes with Python and Rocketbot, build microservices with Java and Spring Boot, and work with machine learning and cloud data.">Automatizo procesos con Python y Rocketbot, desarrollo microservicios con Java y Spring Boot y trabajo con machine learning y datos en la nube.</p>
                     <div class="hero-actions">
-                        <a href="#proyectos" class="button button-primary" data-en="View projects">Ver proyectos</a>
-                        <a href="#contacto" class="button button-secondary" data-en="Contact me">Contactarme</a>
-                        <a class="hero-social" href="https://github.com/benjazJJ" target="_blank" rel="noopener">GitHub</a>
+                        <a href="#proyectos" class="button button-primary">
+                            <span data-en="View projects">Ver proyectos</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+                        </a>
+                        <a href="#contacto" class="button button-secondary">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+                            <span data-en="Contact me">Contactarme</span>
+                        </a>
+                        <div class="social-links">
+                            <a href="https://github.com/benjazJJ" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github.svg" width="23" height="23" alt=""></a>
+                            <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" width="20" height="20" alt=""></a>
+                        </div>
                     </div>
                 </div>
                 <div class="hero-visual" aria-hidden="true">
-                    <div class="orbit-scene">
-                        <div class="orbit orbit-wide"></div>
-                        <div class="orbit orbit-near"></div>
-                        <div class="planet"></div>
-                        <div class="orbit orbit-front"></div>
-                        <span class="orbit-star star-a"></span>
-                        <span class="orbit-star star-b"></span>
-                        <span class="orbit-star star-c"></span>
-                    </div>
+                    <img src="assets/orbita.webp" width="1402" height="1122" alt="" fetchpriority="high">
                 </div>
             </div>
-            <div class="container hero-edge" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="container stack-strip">
+                <a href="#tecnologias" data-en="Core stack">Stack principal</a>
+                <ul>
+                    <li><img src="assets/icons/python.svg" alt="">Python</li>
+                    <li><img src="assets/icons/java.svg" alt="">Java</li>
+                    <li><img src="assets/icons/spring.svg" alt="">Spring Boot</li>
+                    <li><img src="assets/icons/postgresql.svg" alt="">PostgreSQL</li>
+                    <li><img src="assets/icons/googlecloud.svg" alt="">Google Cloud</li>
+                    <li><img src="assets/icons/docker.svg" alt="">Docker</li>
+                </ul>
+            </div>
         </section>
 
         <section id="proyectos" class="section container" aria-labelledby="projects-title" tabindex="-1">
-            <div class="section-heading" data-reveal>
+            <div class="section-heading">
                 <h2 id="projects-title" data-en="Featured projects">Proyectos destacados</h2>
                 <p data-en="Process automation, microservices, real-time data, security, mobile applications, and AI.">Automatización de procesos, microservicios, datos en tiempo real, seguridad, aplicaciones móviles e IA.</p>
             </div>
-            <article class="project-card featured-project" data-reveal aria-labelledby="rpa-project-title">
+            <article class="project-card featured-project" aria-labelledby="rpa-project-title">
                 <div class="project-body">
                     <p class="project-category" data-en="Automation · Team academic project">Automatización · Proyecto académico en equipo</p>
-                    <h3 id="rpa-project-title" data-en="RPA TestFire · Bank transaction reconciliation">RPA TestFire · Conciliación de movimientos bancarios</h3>
-                    <p class="project-description" data-en="An academic project that automates reconciliation for a demo bank and routes discrepancies for human review.">Proyecto académico que automatiza la conciliación de movimientos de un banco de demostración y deriva las diferencias a revisión humana.</p>
-                    <div class="featured-contribution">
-                        <h4 data-en="Developed in Rocketbot">Desarrollo en Rocketbot</h4>
-                        <p data-en="Gustavo Espinoza and I worked together on every stage, including the development of both Rocketbot robots.">Gustavo Espinoza y yo trabajamos juntos en todas las etapas, incluido el desarrollo de los dos robots en Rocketbot.</p>
+                    <h3 id="rpa-project-title" data-en="RPA TestFire">RPA TestFire</h3>
+                    <p class="project-description" data-en="Gustavo Espinoza and I built two bots to reconcile transactions from a demo bank and flag discrepancies for human review.">Gustavo Espinoza y yo desarrollamos dos robots para conciliar movimientos de un banco de demostración y enviar las diferencias a revisión humana.</p>
+                    <ol class="process" aria-label="Flujo de conciliación" data-en-label="Reconciliation workflow">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>
+                            <span data-en="Extraction">Extracción</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-4-4m4 16H3l4 4M9 12l2 2 4-4"/></svg>
+                            <span data-en="Reconciliation">Conciliación</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>
+                            <span data-en="Review">Revisión</span>
+                        </li>
+                    </ol>
+                    <details class="project-details featured-contribution">
+                        <summary><span data-en="How the two Rocketbot bots work">Cómo funcionan los dos robots de Rocketbot</span><span class="plus" aria-hidden="true"></span></summary>
+                        <p data-en="We worked together on both bots at every stage.">Trabajamos juntos en todas las etapas de ambos robots.</p>
                         <ul class="featured-roles">
                             <li><strong data-en="Dispatcher.">Encolador.</strong> <span data-en="Extracts transactions from TestFire and runs the Python scripts that reconcile the data and generate the Excel report. It then queues the cases in Neon PostgreSQL.">Extrae los movimientos de TestFire y ejecuta los scripts de Python que concilian los datos y generan el Excel. Luego encola los casos en PostgreSQL alojado en Neon.</span></li>
                             <li><strong data-en="Processor.">Procesador.</strong> <span data-en="Takes cases from the shared queue, coordinates notifications, and records how people respond.">Toma los casos de la cola compartida, orquesta el envío de avisos y registra la clasificación de las respuestas.</span></li>
                         </ul>
-                    </div>
+                    </details>
                     <ul class="tags"><li>Rocketbot</li><li>Python</li><li>Excel</li><li>PostgreSQL (Neon)</li><li>Google Sheets</li></ul>
                     <div class="project-links">
                         <a class="text-link repository" href="https://github.com/benjazJJ/rpa_testfire/tree/evaluacion3-api-outlook-cola" target="_blank" rel="noopener" data-en="Project source">Código del proyecto</a>
@@ -120,7 +150,7 @@
                 </div>
             </article>
             <div class="project-grid">
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--services" aria-hidden="true"><div class="service-diagram"><span class="diagram-node node-auth">AUTH</span><span class="diagram-node node-api">API</span><span class="diagram-node node-data">DATA</span><span class="diagram-node node-jwt">JWT</span><i class="diagram-join"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Backend">Backend</p>
@@ -136,7 +166,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--stream" aria-hidden="true"><div class="stream-chart"><i style="--bar:19%"></i><i style="--bar:30%"></i><i style="--bar:25%"></i><i style="--bar:42%"></i><i style="--bar:35%"></i><i style="--bar:58%"></i><i style="--bar:64%"></i><i style="--bar:54%"></i><i style="--bar:74%"></i><i style="--bar:66%"></i><i style="--bar:85%"></i><i style="--bar:77%"></i><i style="--bar:97%"></i><i style="--bar:89%"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Big Data">Big Data</p>
@@ -152,7 +182,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--pipeline" aria-hidden="true"><div class="pipeline-diagram"><span data-en="Build">Compilar</span><i></i><span data-en="Scan">Analizar</span><i></i><span data-en="Deploy">Desplegar</span></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="DevSecOps">DevSecOps</p>
@@ -168,7 +198,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--model" aria-hidden="true"><div class="model-diagram"><i></i><i></i><i></i><i></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Architecture">Arquitectura</p>
@@ -184,7 +214,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--mobile" aria-hidden="true"><div class="device"><i></i><b>StoreFit</b><div class="device-grid"><span></span><span></span><span></span><span></span></div></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Mobile">Mobile</p>
@@ -205,7 +235,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="project-card" data-reveal>
+                <article class="project-card">
                     <div class="project-art project-art--neural" aria-hidden="true"><div class="pixel-matrix"><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.25"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Machine Learning">Machine Learning</p>
@@ -222,7 +252,7 @@
                     </div>
                 </article>
             </div>
-            <div class="github-band" id="github" data-reveal>
+            <div class="github-band" id="github">
                 <p data-en="More projects and contributions on GitHub">Más proyectos y contribuciones en GitHub</p>
                 <a class="button button-secondary" href="https://github.com/benjazJJ" target="_blank" rel="noopener" data-en="View GitHub profile">Ver perfil de GitHub</a>
             </div>
@@ -230,15 +260,15 @@
 
         <section id="sobre-mi" class="section container" aria-labelledby="about-title" tabindex="-1">
             <div class="about-layout">
-                <div class="section-heading" data-reveal><h2 id="about-title" data-en="About me">Sobre mí</h2></div>
-                <div class="about-copy" data-reveal>
+                <div class="section-heading"><h2 id="about-title" data-en="About me">Sobre mí</h2></div>
+                <div class="about-copy">
                     <p class="about-lead" data-en="I’m 20, and my primary focus is process automation with RPA. I’m interested in using AI and software development to reduce manual work and improve business operations.">Tengo 20 años y mi especialidad es la automatización de procesos con RPA. Me interesa aplicar la IA y el desarrollo de software para reducir el trabajo manual y mejorar las operaciones empresariales.</p>
                     <p data-en="During my studies, I’ve worked with machine learning, deep learning, backend development, cloud computing, big data, BPM, and Scrum project management. I’ve used Python, Java, Spring Boot, Google Cloud, and UML on automation, AI, and software projects.">Durante mi formación he trabajado con Machine Learning, Deep Learning, backend, Cloud Computing, Big Data, BPM y gestión de proyectos con Scrum. He usado Python, Java, Spring Boot, Google Cloud y UML en proyectos de automatización, IA y software.</p>
                     <p data-en="I’m responsible and persistent. I enjoy learning and building applications that solve concrete problems.">Soy responsable y perseverante. Disfruto aprender y construir aplicaciones que resuelvan problemas concretos.</p>
                 </div>
             </div>
             <div id="habilidades" class="expertise" aria-labelledby="expertise-title" tabindex="-1">
-                <h3 id="expertise-title" data-reveal data-en="Areas of expertise">Áreas de especialización</h3>
+                <h3 id="expertise-title" data-en="Areas of expertise">Áreas de especialización</h3>
                 <div class="expertise-grid">
                     <article><h4 data-en="Automation &amp; RPA">Automatización &amp; RPA</h4><p data-en="Business process automation with RPA and BPM to streamline operations and reduce repetitive tasks.">Automatización de procesos empresariales con RPA y BPM para optimizar operaciones y reducir tareas repetitivas.</p></article>
                     <article><h4 data-en="Machine Learning &amp; Deep Learning">Machine Learning &amp; Deep Learning</h4><p data-en="AI models, neural networks, and predictive solutions with Python and ML frameworks.">Modelos de IA, redes neuronales y soluciones predictivas con Python y frameworks de ML.</p></article>
@@ -251,8 +281,8 @@
         </section>
 
         <section id="experiencia" class="section container" aria-labelledby="experience-title" tabindex="-1">
-            <div class="section-heading" data-reveal><h2 id="experience-title" data-en="Technical experience">Experiencia técnica</h2></div>
-            <div class="timeline" data-reveal>
+            <div class="section-heading"><h2 id="experience-title" data-en="Technical experience">Experiencia técnica</h2></div>
+            <div class="timeline">
                 <article class="timeline-item">
                     <div><p class="timeline-label" data-en="Primary specialization">Especialización principal</p><h3 data-en="Automation &amp; RPA">Automatización &amp; RPA</h3></div>
                     <div><p data-en="RPA solutions, web automation with Selenium, and BPM modeling to streamline workflows and reduce manual operations.">Desarrollo de soluciones RPA, automatización web con Selenium y modelado BPM para optimizar flujos de trabajo y reducir operaciones manuales.</p><ul class="tags"><li>RPA</li><li>Selenium</li><li>Python Automation</li><li>BPM</li></ul></div>
@@ -281,13 +311,13 @@
         </section>
 
         <section id="tecnologias" class="section container" aria-labelledby="stack-title" tabindex="-1">
-            <div class="section-heading" data-reveal><h2 id="stack-title" data-en="Technology stack">Stack tecnológico</h2></div>
-            <div class="toolbox" data-reveal>
+            <div class="section-heading"><h2 id="stack-title" data-en="Technology stack">Stack tecnológico</h2></div>
+            <div class="toolbox">
                 <h3><span class="stack-icon" style="--icon-index: 0" aria-hidden="true"></span><span data-en="Core languages and frameworks">Lenguajes y frameworks principales</span></h3>
                 <ul class="primary-tools tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>Kotlin</li><li>Spring Boot</li><li>React</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul>
             </div>
-            <div class="tech-grid" data-reveal>
-                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 1" aria-hidden="true"></span><span data-en="Automation &amp; RPA">Automatización &amp; RPA</span></h3><ul class="tags"><li>RPA</li><li>Selenium</li><li>BPM</li><li>Process Mining</li><li>Workflow</li></ul></article>
+            <div class="tech-grid">
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 1" aria-hidden="true"></span><span data-en="Automation &amp; RPA">Automatización &amp; RPA</span></h3><ul class="tags"><li>RPA</li><li>Rocketbot</li><li>Selenium</li><li>BPM</li><li>Process Mining</li><li>Workflow</li></ul></article>
                 <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 2" aria-hidden="true"></span><span data-en="Machine Learning &amp; AI">Machine Learning e IA</span></h3><ul class="tags"><li>ML</li><li>Deep Learning</li><li>TensorFlow</li><li>NumPy</li><li>Neural Networks</li></ul></article>
                 <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 3" aria-hidden="true"></span><span data-en="Backend &amp; frameworks">Backend y frameworks</span></h3><ul class="tags"><li>Spring Boot</li><li>Spring Security</li><li>WebFlux</li><li>JPA/Hibernate</li><li>JWT</li><li data-en="Microservices">Microservicios</li></ul></article>
                 <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 4" aria-hidden="true"></span><span data-en="Frontend development">Desarrollo frontend</span></h3><ul class="tags"><li>React</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Responsive Design</li></ul></article>
@@ -311,22 +341,26 @@
                 </article>
                 <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 1" aria-hidden="true"></span><span data-en="DevOps &amp; DevSecOps">DevOps &amp; DevSecOps</span></h3><ul class="tags"><li>Docker</li><li>Jenkins</li><li>Grafana</li><li>Git</li><li>CI/CD</li></ul></article>
                 <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 8" aria-hidden="true"></span><span data-en="Management &amp; methodologies">Gestión y metodologías</span></h3><ul class="tags"><li>Scrum</li><li>Agile</li><li>UML</li><li>BPM</li><li data-en="Project Management">Gestión de Proyectos</li></ul></article>
-                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 9" aria-hidden="true"></span><span data-en="Tools">Herramientas</span></h3><ul class="tags"><li>VS Code</li><li>Postman</li><li>StarUML</li><li>MySQL</li><li>Google Colab</li><li>GitHub</li></ul></article>
+                <article class="tech-card">
+                    <h3><span class="stack-icon" style="--icon-index: 3" aria-hidden="true"></span><span data-en="Databases">Bases de datos</span></h3>
+                    <ul class="tags"><li>PostgreSQL</li><li>Neon</li><li>MySQL</li><li>SQLite</li></ul>
+                </article>
+                <article class="tech-card"><h3><span class="stack-icon" style="--icon-index: 9" aria-hidden="true"></span><span data-en="Tools">Herramientas</span></h3><ul class="tags"><li>VS Code</li><li>Postman</li><li>StarUML</li><li>Google Colab</li><li>GitHub</li></ul></article>
             </div>
         </section>
 
         <section id="contacto" class="section container" aria-labelledby="contact-title" tabindex="-1">
-            <div class="contact-panel" data-reveal>
+            <div class="contact-panel">
                 <div>
-                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration!">¡Disponible para colaborar!</span></p>
+                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration">Disponible para colaborar</span></p>
                     <h2 id="contact-title" data-en="Let’s talk">Hablemos</h2>
                     <p class="contact-copy" data-en="I’m looking for projects where I can keep learning and contribute in automation, AI, backend, cloud, or Scrum project management.">Busco proyectos donde pueda seguir aprendiendo y aportar en automatización, IA, backend, cloud o gestión de proyectos con Scrum.</p>
                     <p class="contact-copy" data-en="Email me for more information or to request a copy of my CV.">Para más información o para solicitar mi CV, escríbeme por correo electrónico.</p>
                 </div>
                 <div class="contact-links">
-                    <a href="mailto:bpalma414@gmail.com"><span data-en="Email">Correo</span><span>bpalma414@gmail.com</span></a>
-                    <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Benjamín Palma</span></a>
-                    <a href="https://github.com/benjazJJ" target="_blank" rel="noopener"><span>GitHub</span><span>@benjazJJ</span></a>
+                    <a href="mailto:bpalma414@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span data-en="Email">Correo</span><span>bpalma414@gmail.com</span></a>
+                    <a href="https://www.linkedin.com/in/benjam%C3%ADn-palma-6302a731a/" target="_blank" rel="noopener"><img src="assets/icons/linkedin.svg" width="18" height="18" alt=""><span>LinkedIn</span><span>Benjamín Palma</span></a>
+                    <a href="https://github.com/benjazJJ" target="_blank" rel="noopener"><img src="assets/icons/github.svg" width="20" height="20" alt=""><span>GitHub</span><span>@benjazJJ</span></a>
                 </div>
             </div>
         </section>
@@ -334,7 +368,7 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">BP</span><span>Benjamín Palma</span></a>
+            <a class="brand" href="#inicio"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-32 22 22)"><circle cx="22" cy="22" r="13.8"/><path d="M8.5 17.7C-1 19 -1 24 8.5 25.6Q22 29 35.5 25.6C45 24 45 19 35.5 17.7"/></g><circle cx="36" cy="6" r="2" fill="currentColor"/></svg><span>Benjamín Palma</span></a>
             <p>© <span id="current-year">2026</span> Benjamín Palma. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
             <a href="#inicio" class="text-link" data-en="Back to top">Volver arriba</a>
         </div>
