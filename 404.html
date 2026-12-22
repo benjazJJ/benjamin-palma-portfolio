@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#060a0f">
+    <title>404 · Página no encontrada | Benjamín Palma</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        try {
+            if (localStorage.getItem('portfolio-language') === 'en') {
+                document.documentElement.lang = 'en';
+                document.title = '404 · Page not found | Benjamín Palma';
+            }
+            if (localStorage.getItem('portfolio-theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.querySelector('meta[name="theme-color"]').content = '#f0f7fa';
+            }
+        } catch {}
+    </script>
+    <style>
+        html[lang="es"] [lang="en"], html[lang="en"] [lang="es"] { display: none; }
+        body {
+            min-height: 100svh;
+            padding: 2rem 1.25rem;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 40%, var(--accent-soft), transparent 62%), var(--hero);
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle, var(--muted) 1px, transparent 1.5px) 0 0 / 137px 113px,
+                radial-gradient(circle, var(--body) .6px, transparent 1px) 21px 20px / 73px 101px;
+            opacity: .35;
+            mask-image: radial-gradient(ellipse, transparent 20%, black);
+        }
+        .code { display: flex; justify-content: center; align-items: center; font: 700 min(26vw, 13rem)/1 var(--display); }
+        .code img { width: 1.55em; height: auto; margin-inline: -.18em; mix-blend-mode: screen; }
+        [data-theme="light"] .code img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
+        h1 { margin-top: 1rem; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -.05em; }
+        p { margin: 1rem auto 2rem; max-width: 33rem; color: var(--body); text-wrap: balance; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="code" aria-hidden="true">4<img src="/assets/orbita.webp" width="1402" height="1122" alt="">4</div>
+        <h1><span class="sr-only">404 · </span><span lang="es">Fuera de órbita</span><span lang="en">Out of orbit</span></h1>
+        <p lang="es">Esta página no existe o cambió de dirección.</p>
+        <p lang="en">This page doesn’t exist or has moved.</p>
+        <a class="button button-primary" href="/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+            <span lang="es">Volver al portafolio</span><span lang="en">Back to the portfolio</span>
+        </a>
+    </main>
+</body>
+</html>

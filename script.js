@@ -4,6 +4,12 @@ const languageButtons = [...document.querySelectorAll('[data-language]')];
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
 const navigationLinks = [...navigation.querySelectorAll('a')];
+const header = document.querySelector('.site-header');
+const indicator = navigation.querySelector('.nav-indicator');
+const backTop = document.querySelector('.back-top');
+const skyButton = document.querySelector('.sky-toggle');
+const copyButton = document.querySelector('.copy-email');
+const copyStatus = document.querySelector('.copy-status');
 const languageGroup = document.querySelector('.language-switch');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const descriptionMeta = document.querySelector('meta[name="description"]');
@@ -27,13 +33,17 @@ const metadata = {
         title: document.title,
         description: descriptionMeta.content,
         light: 'Modo claro',
-        dark: 'Modo oscuro'
+        dark: 'Modo oscuro',
+        copied: 'Correo copiado',
+        copyFailed: 'Selecciona el correo y cópialo manualmente.'
     },
     en: {
         title: 'Benjamín Palma | RPA & Backend Developer',
         description: 'Portfolio of Benjamín Palma, a developer specializing in automation, RPA, machine learning, backend development, and cloud computing.',
         light: 'Light mode',
-        dark: 'Dark mode'
+        dark: 'Dark mode',
+        copied: 'Email copied',
+        copyFailed: 'Select the address and copy it manually.'
     }
 };
 
@@ -46,13 +56,18 @@ function savePreference(key, value) {
 }
 
 function setLanguage(language) {
-    root.lang = language;
-    for (const translation of translations) translation.element.textContent = translation[language];
-    for (const translation of translatedLabels) translation.element.setAttribute('aria-label', translation[language]);
+    if (root.lang !== language) {
+        root.lang = language;
+        for (const translation of translations) translation.element.textContent = translation[language];
+        for (const translation of translatedLabels) translation.element.setAttribute('aria-label', translation[language]);
+    }
     for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.language === language);
 
     document.title = metadata[language].title;
     descriptionMeta.content = metadata[language].description;
+    copyButton.title = copyButton.getAttribute('aria-label');
+    copyStatus.textContent = '';
+    copyButton.classList.remove('copied');
     updateThemeLabel();
 }
 
@@ -69,11 +84,12 @@ function setTheme(theme) {
 }
 
 setTheme(root.dataset.theme || 'dark');
-if (root.dataset.preferredLanguage === 'en') setLanguage('en');
+setLanguage(root.dataset.preferredLanguage || 'es');
 
 for (const button of languageButtons) {
     button.addEventListener('click', () => {
         setLanguage(button.dataset.language);
+        updateIndicator();
         requestScrollRender();
         savePreference('portfolio-language', button.dataset.language);
     });
@@ -81,8 +97,32 @@ for (const button of languageButtons) {
 
 themeButton.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(theme);
+    if (document.startViewTransition && !reducedMotion.matches) {
+        document.startViewTransition(() => setTheme(theme));
+    } else {
+        setTheme(theme);
+    }
     savePreference('portfolio-theme', theme);
+});
+
+let copyTimer;
+copyButton.hidden = false;
+copyButton.addEventListener('click', async () => {
+    const address = document.getElementById('email-address');
+    clearTimeout(copyTimer);
+    try {
+        await navigator.clipboard.writeText(address.textContent);
+        copyButton.classList.add('copied');
+        copyStatus.textContent = metadata[root.lang].copied;
+    } catch {
+        copyButton.classList.remove('copied');
+        window.getSelection()?.selectAllChildren(address);
+        copyStatus.textContent = metadata[root.lang].copyFailed;
+    }
+    copyTimer = setTimeout(() => {
+        copyStatus.textContent = '';
+        copyButton.classList.remove('copied');
+    }, 2400);
 });
 
 function setMenu(open) {
@@ -132,6 +172,11 @@ const navigationSections = navigationLinks
 const hero = document.querySelector('.hero');
 let scrollFrame = 0;
 let currentLink;
+
+function updateIndicator() {
+    if (!currentLink || mobileLayout.matches) return;
+    indicator.style.transform = `translateX(${currentLink.offsetLeft}px) scaleX(${currentLink.offsetWidth})`;
+}
 
 // A short, time-based glide for wheel notches. Leave continuous gestures to the OS.
 const wheelMotion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -213,10 +258,13 @@ function renderScrollState() {
         if (section.getBoundingClientRect().top <= activeBoundary) nextLink = link;
     }
     if (progress >= .999) nextLink = navigationLinks.at(-1);
+    header.classList.toggle('compact', window.scrollY > 48);
+    backTop.classList.toggle('visible', window.scrollY > window.innerHeight * .8 && progress < .995);
     if (currentLink !== nextLink) {
         currentLink?.removeAttribute('aria-current');
         nextLink?.setAttribute('aria-current', 'location');
         currentLink = nextLink;
+        updateIndicator();
     }
 
     progressBar.style.transform = `scaleX(${progress})`;
@@ -226,7 +274,11 @@ function requestScrollRender() {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScrollState);
 }
 window.addEventListener('scroll', requestScrollRender, { passive: true });
-window.addEventListener('resize', requestScrollRender);
+window.addEventListener('resize', () => {
+    requestScrollRender();
+    updateIndicator();
+});
+document.fonts.ready.then(updateIndicator);
 document.addEventListener('toggle', requestScrollRender, true);
 if ('ResizeObserver' in window) new ResizeObserver(requestScrollRender).observe(document.body);
 renderScrollState();
@@ -249,7 +301,39 @@ for (const details of document.querySelectorAll('.project-details')) {
     });
 }
 
-// Animate only the diagrams. All project text stays readable on first paint.
+// Keep the documented values in the accessibility tree during the short count.
+const metrics = document.querySelector('.evidence-metrics');
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio < .4) return;
+        observer.disconnect();
+        if (reducedMotion.matches) return;
+        const counters = [...metrics.querySelectorAll('[data-count]')].map(label => {
+            const display = document.createElement('strong');
+            display.setAttribute('aria-hidden', 'true');
+            label.before(display);
+            label.classList.add('sr-only');
+            return { label, display, total: Number(label.dataset.count) };
+        });
+        const start = performance.now();
+        function count(now) {
+            const progress = Math.max(0, (now - start) / 850);
+            for (const { label, display, total } of counters) {
+                if (progress >= 1 || reducedMotion.matches) {
+                    display.remove();
+                    label.classList.remove('sr-only');
+                } else {
+                    display.textContent = Math.floor(total * (1 - (1 - progress) ** 3));
+                }
+            }
+            if (progress < 1 && !reducedMotion.matches) requestAnimationFrame(count);
+        }
+        count(start);
+    }, { threshold: .4 });
+    observer.observe(metrics);
+}
+
+// Animate the diagrams when they first enter the viewport.
 if (window.Effects && 'IntersectionObserver' in window && Element.prototype.animate) {
     const { waapi, inView } = Effects;
     const diagramParts = '.process li, .diagram-node, .stream-chart i, .pipeline-diagram span, .model-diagram i, .device-grid span, .pixel-matrix';
@@ -272,6 +356,54 @@ if (window.Effects && 'IntersectionObserver' in window && Element.prototype.anim
 
 const starfield = document.querySelector('.starfield');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+// Only track the hovered target. A pointer drag should leave text still.
+for (const element of document.querySelectorAll('.button, .project-grid .project-card')) {
+    const magnetic = element.classList.contains('button');
+    let frame;
+    function reset() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        element.style.removeProperty(magnetic ? 'translate' : 'rotate');
+    }
+    element.addEventListener('pointermove', event => {
+        if (frame || event.buttons || event.pointerType === 'touch' || !finePointer.matches || reducedMotion.matches) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            const rect = element.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            if (magnetic) element.style.translate = `${x * 7}px ${y * 5}px`;
+            else element.style.rotate = `${-y} ${x} 0 ${Math.hypot(x,y) * 2.2}deg`;
+        });
+    });
+    element.addEventListener('pointerleave', reset);
+    element.addEventListener('pointerdown', reset);
+    reducedMotion.addEventListener('change', reset);
+}
+
+const light = document.querySelector('.hero-light');
+const twinkles = document.querySelector('.twinkles');
+for (let i = 0; i < 16; i++) {
+    const star = document.createElement('i');
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 82 + '%';
+    star.style.animationDelay = -Math.random() * 10 + 's';
+    star.style.animationDuration = 5 + Math.random() * 6 + 's';
+    twinkles.append(star);
+}
+
+skyButton.hidden = false;
+skyButton.addEventListener('click', () => {
+    const paused = hero.classList.toggle('paused');
+    skyButton.setAttribute('aria-pressed', paused);
+    light.classList.remove('lit');
+});
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+        hero.classList.toggle('offscreen', !entry.isIntersecting);
+    }).observe(hero);
+}
+
 if (window.Effects) {
     const duration = 450;
     const offset = Effects.Ola({ x: 0, y: 0 }, duration);
@@ -280,6 +412,7 @@ if (window.Effects) {
 
     function moveStars(now) {
         starfield.style.transform = `translate3d(${offset.x}px, ${offset.y}px, 0)`;
+        light.style.transform = `translate3d(${-offset.x / 30 * 100}vw, ${-offset.y / 24 * 100}%, 0)`;
         frame = now < end ? requestAnimationFrame(moveStars) : 0;
     }
 
@@ -290,18 +423,27 @@ if (window.Effects) {
     }
 
     hero.addEventListener('pointermove', event => {
-        if (event.buttons || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+        if (event.buttons || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch' || hero.classList.contains('paused')) return;
         const bounds = hero.getBoundingClientRect();
+        light.classList.add('lit');
         shift((.5 - event.clientX / bounds.width) * 30, (.5 - (event.clientY - bounds.top) / bounds.height) * 24);
     });
     hero.addEventListener('pointerleave', () => {
-        if (finePointer.matches && !reducedMotion.matches) shift(0, 0);
+        light.classList.remove('lit');
+        if (finePointer.matches && !reducedMotion.matches && !hero.classList.contains('paused')) shift(0, 0);
+    });
+    skyButton.addEventListener('click', () => {
+        if (hero.classList.contains('paused')) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        } else shift(0, 0);
     });
     reducedMotion.addEventListener('change', () => {
         cancelAnimationFrame(frame);
         frame = 0;
         offset.set({ x: 0, y: 0 }, 1);
         starfield.style.removeProperty('transform');
+        light.classList.remove('lit');
     });
 }
 
