@@ -380,7 +380,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 .stack-strip li { display: flex; align-items: center; gap: .55rem; font: 600 clamp(.9rem, 1.32vw, 1.15rem) var(--display); letter-spacing: -.025em; }
 .stack-strip img { width: 1.55em; height: 1.55em; opacity: .72; }
-.stack-strip li:last-child img, .stack-strip li:nth-child(2) img { width: 1.95em; height: 1.95em; }
+.stack-strip li:nth-child(2) img { width: 1.95em; height: 1.95em; }
 
 /* Secciones y proyectos */
 .section {
@@ -1120,8 +1120,6 @@ details[open] .plus::after { transform: scaleY(0); }
     .hero-visual { left: 53%; width: 52%; }
     .hero h1 { font-size: 9.4vw; }
     .stack-strip a { display: none; }
-    .stack-strip ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-    .stack-strip li { justify-content: center; }
     .featured-project, .contact-panel { grid-template-columns: minmax(0, 1fr); }
     .featured-evidence { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
@@ -1152,8 +1150,7 @@ details[open] .plus::after { transform: scaleY(0); }
     .hero-actions svg { width: 1rem; }
     .hero-visual { position: relative; left: auto; justify-self: center; width: min(110%, 26rem); }
     .stack-strip { padding-block: 1rem; }
-    .stack-strip ul { grid-template-columns: auto auto auto; gap: .7rem .25rem; }
-    .stack-strip li { font-size: clamp(.75rem, 3.25vw, .95rem); gap: .35rem; }
+    .stack-strip li { font-size: clamp(.75rem, 2.2vw, .9rem); gap: .35rem; }
     #proyectos { --section-padding: 2.85rem; }
 
     .about-layout, .timeline-item, .contact-panel { grid-template-columns: 1fr; gap: .85rem; }
@@ -1163,6 +1160,9 @@ details[open] .plus::after { transform: scaleY(0); }
 }
 
 @media (max-width: 34rem) {
+    .stack-strip ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: .7rem; }
+    .stack-strip li { grid-column: span 2; justify-content: center; font-size: clamp(.75rem, 3.25vw, .95rem); }
+    .stack-strip li:nth-last-child(-n+2) { grid-column: span 3; }
     .project-grid, .expertise-grid, .tech-grid { grid-template-columns: minmax(0, 1fr); }
     .github-band { flex-direction: column; align-items: flex-start; }
 }
@@ -1178,7 +1178,6 @@ details[open] .plus::after { transform: scaleY(0); }
     .header-inner .brand-mark { width: 2.5rem; }
     .process li { font-size: .7rem; }
     .hero-actions .button { padding-inline: .45rem; }
-    .stack-strip ul { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
