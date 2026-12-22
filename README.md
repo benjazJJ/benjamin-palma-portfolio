@@ -10,6 +10,8 @@ Portafolio bilingüe de Benjamín Palma, desarrollador de RPA y backend. Incluye
 
 - El sitio recuerda el idioma (español o inglés) y el tema (oscuro o claro) cuando el navegador permite el almacenamiento local.
 - El menú indica la sección visible y la línea superior muestra el avance de lectura. En pantallas pequeñas, la tecla Escape cierra el menú.
+- La rueda del mouse desacelera al final de cada giro. Al invertir la dirección, hacer clic o usar el teclado, la inercia se interrumpe. Los gestos táctiles y el zoom mantienen el comportamiento del navegador.
+- En navegadores compatibles con las animaciones CSS vinculadas al desplazamiento, el planeta se acerca al bajar y las órbitas avanzan al recorrer la experiencia técnica. El contenido sigue disponible sin esos efectos.
 - RPA TestFire incluye un esquema de conciliación, métricas documentadas y la captura original del informe. Los detalles de cada proyecto se pueden abrir con el teclado.
 - El sitio respeta la preferencia de reducir movimiento del sistema. Sin JavaScript quedan disponibles el contenido en español, los enlaces y los detalles técnicos.
 

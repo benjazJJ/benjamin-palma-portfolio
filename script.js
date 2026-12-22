@@ -133,11 +133,80 @@ const hero = document.querySelector('.hero');
 let scrollFrame = 0;
 let currentLink;
 
+// A short, time-based glide for wheel notches. Leave continuous gestures to the OS.
+const wheelMotion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+let glideFrame = 0;
+let destination = 0;
+let position = 0;
+let lastFrame = 0;
+let continuousUntil = 0;
+
+function stopGlide() {
+    cancelAnimationFrame(glideFrame);
+    glideFrame = 0;
+}
+
+function advanceGlide(now) {
+    glideFrame = 0;
+    // Stop immediately if a scrollbar, focus change or navigation moved the page.
+    if (!wheelMotion.matches || Math.abs(window.scrollY - position) > 1) return;
+    const elapsed = Math.max(0, now - lastFrame);
+    lastFrame = now;
+    position += (destination - position) * (1 - Math.exp(-elapsed / 88));
+    if (Math.abs(destination - position) < 1) position = destination;
+    window.scrollTo({ top: position, behavior: 'instant' });
+    if (position !== destination) glideFrame = requestAnimationFrame(advanceGlide);
+}
+
+function handleWheel(event) {
+    const { deltaMode, deltaX, deltaY, timeStamp } = event;
+    if (!wheelMotion.matches || !event.cancelable || event.defaultPrevented || !deltaY || deltaX ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        event.target.closest?.('.site-nav.is-open, textarea, select, [contenteditable]')) {
+        return stopGlide();
+    }
+
+    // Browsers expose wheel deltas, not the device. Keep a precision gesture
+    // native through its faster middle and its momentum tail.
+    if (deltaMode === WheelEvent.DOM_DELTA_PIXEL &&
+        (Math.abs(deltaY) < 48 || !Number.isInteger(deltaY) || timeStamp < continuousUntil)) {
+        continuousUntil = timeStamp + 160;
+        return stopGlide();
+    }
+
+    const unit = deltaMode === WheelEvent.DOM_DELTA_LINE ? 24 :
+        deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+    const y = window.scrollY;
+    const limit = Math.max(0, root.scrollHeight - window.innerHeight);
+    if (!glideFrame || Math.abs(y - position) > 1 || (destination - y) * deltaY <= 0) {
+        stopGlide();
+        position = destination = y;
+    }
+    destination = Math.max(0, Math.min(limit, destination + deltaY * unit));
+    if (destination === y) return stopGlide();
+    event.preventDefault();
+    if (!glideFrame) {
+        lastFrame = performance.now();
+        glideFrame = requestAnimationFrame(advanceGlide);
+    }
+}
+
+function syncWheelMotion() {
+    stopGlide();
+    if (wheelMotion.matches) window.addEventListener('wheel', handleWheel, { passive: false });
+    else window.removeEventListener('wheel', handleWheel);
+}
+wheelMotion.addEventListener('change', syncWheelMotion);
+syncWheelMotion();
+for (const event of ['keydown', 'pointerdown', 'touchstart', 'resize', 'pagehide', 'hashchange']) {
+    window.addEventListener(event, stopGlide, { capture: true, passive: true });
+}
+
 function renderScrollState() {
     scrollFrame = 0;
     const scrollable = root.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
-    const activeBoundary = Math.min(window.innerHeight * .33, 180);
+    const activeBoundary = Math.max(100, Math.min(window.innerHeight * .33, 180));
     let nextLink;
 
     for (const { link, section } of navigationSections) {
@@ -159,6 +228,7 @@ function requestScrollRender() {
 window.addEventListener('scroll', requestScrollRender, { passive: true });
 window.addEventListener('resize', requestScrollRender);
 document.addEventListener('toggle', requestScrollRender, true);
+if ('ResizeObserver' in window) new ResizeObserver(requestScrollRender).observe(document.body);
 renderScrollState();
 
 for (const details of document.querySelectorAll('.project-details')) {
@@ -182,7 +252,7 @@ for (const details of document.querySelectorAll('.project-details')) {
 // Animate only the diagrams. All project text stays readable on first paint.
 if (window.Effects && 'IntersectionObserver' in window && Element.prototype.animate) {
     const { waapi, inView } = Effects;
-    const diagramParts = '.process li, .diagram-node, .stream-chart i, .pipeline-diagram span, .model-diagram i, .device-grid span, .pixel-matrix i';
+    const diagramParts = '.process li, .diagram-node, .stream-chart i, .pipeline-diagram span, .model-diagram i, .device-grid span, .pixel-matrix';
     inView('.project-art, .process', art => {
         if (reducedMotion.matches) return;
         const bars = art.querySelector('.stream-chart');
