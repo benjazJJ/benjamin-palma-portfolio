@@ -13,7 +13,13 @@ Portafolio bilingüe de Benjamín Palma, desarrollador de RPA y backend. Incluye
 - La rueda del mouse desacelera al final de cada giro. Al invertir la dirección, hacer clic o usar el teclado, la inercia se interrumpe. Los gestos táctiles y el zoom mantienen el comportamiento del navegador.
 - En navegadores compatibles con las animaciones CSS vinculadas al desplazamiento, el planeta se acerca al bajar y las órbitas avanzan al recorrer la experiencia técnica. El contenido sigue disponible sin esos efectos.
 - El botón de pausa detiene el giro del planeta, los destellos y el efecto del cursor. Las animaciones del fondo se pausan al salir de la portada.
-- El selector bajo el planeta permite recorrer los siete proyectos con los botones o las flechas del teclado. El nombre enlaza directamente a la ficha seleccionada.
+- Al bajar desde la portada, el planeta se acerca hasta desaparecer y las estrellas se alinean en una cuadrícula que da paso a los proyectos. Una estrella fugaz cruza el fondo cada 23 segundos.
+- El reloj orbital muestra la hora de Santiago de Chile y se detiene fuera de la portada.
+- El selector bajo el planeta permite recorrer los siete proyectos con los botones o las flechas del teclado. El nombre enlaza directamente a la ficha seleccionada. Cada proyecto tiene su propio planeta, que se descarga al elegirlo.
+- El botón de ampliar de cada ficha abre una vista a pantalla completa con la arquitectura, las tecnologías y los resultados.
+- La constelación de Tecnologías une las herramientas utilizadas en un mismo proyecto y enlaza a las fichas relacionadas.
+- La tecla `/` o el botón del pie abren una terminal con los comandos `help`, `whoami`, `projects`, `skills`, `contact`, `clear` y `exit`.
+- Con mouse, una etiqueta junto al cursor indica si el elemento se puede explorar, ampliar o abrir en otra pestaña.
 - Los filtros agrupan los trabajos por área y muestran cuántos coinciden. Si un enlace directo apunta a una ficha oculta, se restablece la vista completa.
 - RPA TestFire permite explorar la extracción, la conciliación y la revisión humana paso a paso. Incluye contadores con métricas documentadas y la captura original del informe. Los detalles de cada proyecto se pueden abrir con el teclado.
 - En Contacto, el botón de copiar confirma la acción. Si el navegador bloquea el portapapeles, selecciona la dirección para copiarla manualmente.
@@ -27,6 +33,8 @@ index.html       Contenido, traducciones y navegación
 404.html         Página para rutas inexistentes en Vercel
 styles.css       Temas, tipografía y diseño adaptable
 script.js        Preferencias, navegación, estrellas y animaciones
+dialogs.js       Vista ampliada y terminal, se descarga al abrirlas
+assets/worlds/   Planetas de los proyectos
 assets/          Imágenes, fuentes, iconos y bibliotecas locales
 docs/            Capturas y GIF de demostración
 ```
@@ -74,7 +82,7 @@ Luego visita `http://localhost:8000` en tu navegador.
 
 En `styles.css`, modifica las variables de `:root` y `:root[data-theme="light"]`. Las variables `--accent`, `--text`, `--body`, `--page` y `--surface` controlan los colores principales.
 
-Para agregar proyectos, duplica un `article.project-card` de `.project-grid`. Conserva el texto en español y coloca la traducción en `data-en` sobre cada elemento de texto. Usa `data-en-label` para traducir los nombres accesibles.
+Para agregar proyectos, duplica un `article.project-card` de `.project-grid` y asígnale un `id` como `proyecto-nombre`. Guarda su planeta en `assets/worlds/nombre.webp`. Conserva el texto en español y coloca la traducción en `data-en` sobre cada elemento de texto. Usa `data-en-label` para traducir los nombres accesibles.
 
 ## Recursos y movimiento
 

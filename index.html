@@ -23,6 +23,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script>
+        // Apply the enhanced layout before the first paint.
+        document.documentElement.classList.add('js');
         try {
             const theme = localStorage.getItem('portfolio-theme');
             const language = localStorage.getItem('portfolio-language');
@@ -32,7 +34,7 @@
     </script>
     <link rel="stylesheet" href="styles.css">
     <script src="assets/vendor/effects.min.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -71,10 +73,22 @@
         <section id="inicio" class="hero" tabindex="-1" aria-labelledby="hero-title">
             <div class="hero-light" aria-hidden="true"></div>
             <canvas class="starfield" aria-hidden="true"></canvas>
+            <div class="sky-grid" aria-hidden="true"></div>
             <div class="twinkles" aria-hidden="true"></div>
+            <div class="meteor" aria-hidden="true"></div>
             <div class="container hero-inner">
                 <div class="hero-copy">
-                    <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration">Disponible para colaborar</span></p>
+                    <div class="hero-status">
+                        <p class="availability"><span class="availability-dot" aria-hidden="true"></span><span data-en="Open to collaboration">Disponible para colaborar</span></p>
+                        <div class="local-clock" hidden>
+                            <svg viewBox="0 0 28 28" aria-hidden="true" fill="none">
+                                <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-dasharray="1.15 2.31"/>
+                                <circle class="second-hand" cx="14" cy="3" r="2.4"/>
+                                <path d="M14 8v6l4 2" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/>
+                            </svg>
+                            Santiago, CL <time></time>
+                        </div>
+                    </div>
                     <h1 id="hero-title">Benjamín Palma<span class="name-dot" aria-hidden="true"></span></h1>
                     <p class="hero-role" data-en="RPA &amp; Backend Developer">Desarrollador RPA &amp; Backend</p>
                     <p class="hero-description" data-en="I automate repetitive tasks with Python and Rocketbot. I build APIs and microservices with Java and Spring Boot.">Automatizo tareas repetitivas con Python y Rocketbot. Desarrollo APIs y microservicios con Java y Spring Boot.</p>
@@ -95,7 +109,7 @@
                 </div>
                 <div class="hero-visual" aria-hidden="true">
                     <div class="planet-axis">
-                        <img src="assets/orbita.webp" width="1402" height="1122" alt="" fetchpriority="high">
+                        <img src="assets/orbita.webp" srcset="assets/orbita-860.webp 860w, assets/orbita.webp 1402w" sizes="(max-width: 42rem) min(100vw, 26rem), 59vw" width="1402" height="1122" alt="" fetchpriority="high">
                         <svg class="project-orbit" viewBox="0 0 1000 800" fill="none" stroke="currentColor" stroke-linecap="round">
                             <path id="orbit-path" d="M92 598C135 768 938 534 946 287" pathLength="100"/>
                             <use href="#orbit-path" class="orbit-stops"/>
@@ -146,7 +160,7 @@
                 <button type="button" data-filter="ops" aria-pressed="false">DevSecOps</button>
                 <span class="project-total" role="status"></span>
             </div>
-            <article class="project-card featured-project" id="proyecto-testfire" tabindex="-1" data-area="rpa" data-title-es="RPA TestFire" data-title-en="RPA TestFire" data-hue="0" aria-labelledby="rpa-project-title">
+            <article class="project-card featured-project" id="proyecto-testfire" tabindex="-1" data-area="rpa" data-title-es="RPA TestFire" data-title-en="RPA TestFire" aria-labelledby="rpa-project-title">
                 <div class="project-body">
                     <p class="project-category" data-en="Automation · Team academic project">Automatización · Proyecto académico en equipo</p>
                     <h3 id="rpa-project-title" data-en="RPA TestFire">RPA TestFire</h3>
@@ -203,7 +217,7 @@
                 </div>
             </article>
             <div class="project-grid">
-                <article class="project-card" id="proyecto-microservicios" tabindex="-1" data-area="dev" data-title-es="Microservicios" data-title-en="Microservices" data-hue="32">
+                <article class="project-card" id="proyecto-microservicios" tabindex="-1" data-area="dev" data-title-es="Microservicios" data-title-en="Microservices">
                     <div class="project-art project-art--services" aria-hidden="true"><div class="service-diagram"><span class="diagram-node node-auth">AUTH</span><span class="diagram-node node-api">API</span><span class="diagram-node node-data">DATA</span><span class="diagram-node node-jwt">JWT</span><i class="diagram-join"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Backend">Backend</p>
@@ -219,7 +233,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" id="proyecto-big-data" tabindex="-1" data-area="data" data-title-es="Big Data" data-title-en="Big Data" data-hue="-24">
+                <article class="project-card" id="proyecto-big-data" tabindex="-1" data-area="data" data-title-es="Big Data" data-title-en="Big Data">
                     <div class="project-art project-art--stream" aria-hidden="true"><div class="stream-chart"><i style="--bar:19%"></i><i style="--bar:30%"></i><i style="--bar:25%"></i><i style="--bar:42%"></i><i style="--bar:35%"></i><i style="--bar:58%"></i><i style="--bar:64%"></i><i style="--bar:54%"></i><i style="--bar:74%"></i><i style="--bar:66%"></i><i style="--bar:85%"></i><i style="--bar:77%"></i><i style="--bar:97%"></i><i style="--bar:89%"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Big Data">Big Data</p>
@@ -235,7 +249,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" id="proyecto-devsecops" tabindex="-1" data-area="ops" data-title-es="Pipeline CI/CD" data-title-en="CI/CD pipeline" data-hue="55">
+                <article class="project-card" id="proyecto-devsecops" tabindex="-1" data-area="ops" data-title-es="Pipeline CI/CD" data-title-en="CI/CD pipeline">
                     <div class="project-art project-art--pipeline" aria-hidden="true"><div class="pipeline-diagram"><span data-en="Build">Compilar</span><i></i><span data-en="Scan">Analizar</span><i></i><span data-en="Deploy">Desplegar</span></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="DevSecOps">DevSecOps</p>
@@ -251,7 +265,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" id="proyecto-arquitectura" tabindex="-1" data-area="dev" data-title-es="Arquitectura 4+1" data-title-en="4+1 architecture" data-hue="-42">
+                <article class="project-card" id="proyecto-arquitectura" tabindex="-1" data-area="dev" data-title-es="Arquitectura 4+1" data-title-en="4+1 architecture">
                     <div class="project-art project-art--model" aria-hidden="true"><div class="model-diagram"><i></i><i></i><i></i><i></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Architecture">Arquitectura</p>
@@ -267,7 +281,7 @@
                         </details>
                     </div>
                 </article>
-                <article class="project-card" id="proyecto-storefit" tabindex="-1" data-area="dev" data-title-es="StoreFit" data-title-en="StoreFit" data-hue="103">
+                <article class="project-card" id="proyecto-storefit" tabindex="-1" data-area="dev" data-title-es="StoreFit" data-title-en="StoreFit">
                     <div class="project-art project-art--mobile" aria-hidden="true"><div class="device"><i></i><b>StoreFit</b><div class="device-grid"><span></span><span></span><span></span><span></span></div></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Mobile">Mobile</p>
@@ -288,7 +302,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="project-card" id="proyecto-perceptron" tabindex="-1" data-area="data" data-title-es="Perceptrón" data-title-en="Perceptron" data-hue="-12">
+                <article class="project-card" id="proyecto-perceptron" tabindex="-1" data-area="data" data-title-es="Perceptrón" data-title-en="Perceptron">
                     <div class="project-art project-art--neural" aria-hidden="true"><div class="pixel-matrix"><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.25"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.125"></i><i style="--pixel:0.06944444444444445"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.2222222222222222"></i><i style="--pixel:0.9"></i><i style="--pixel:0.1111111111111111"></i><i style="--pixel:0.05555555555555555"></i><i style="--pixel:0.2361111111111111"></i><i style="--pixel:0.18055555555555555"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.9"></i><i style="--pixel:0.19444444444444445"></i><i style="--pixel:0.1388888888888889"></i><i style="--pixel:0.08333333333333333"></i><i style="--pixel:0.2638888888888889"></i><i style="--pixel:0.20833333333333334"></i><i style="--pixel:0.1527777777777778"></i><i style="--pixel:0.09722222222222222"></i><i style="--pixel:0.2777777777777778"></i><i style="--pixel:0.2222222222222222"></i></div></div>
                     <div class="project-body">
                         <p class="project-category" data-en="Machine Learning">Machine Learning</p>
@@ -372,6 +386,16 @@
 
         <section id="tecnologias" class="section container" aria-labelledby="stack-title" tabindex="-1">
             <div class="section-heading"><h2 id="stack-title" data-en="Technology stack">Stack tecnológico</h2></div>
+            <div class="constellation" hidden>
+                <div class="star-map" role="group" aria-label="Seleccionar tecnología" data-en-label="Select technology">
+                    <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+                <div class="star-info" aria-live="polite" aria-atomic="true">
+                    <p class="dial-label" data-en="Related projects">Proyectos relacionados</p>
+                    <h3></h3>
+                    <div class="star-links"></div>
+                </div>
+            </div>
             <div class="toolbox">
                 <h3><span class="stack-icon" style="--icon-index: 0" aria-hidden="true"></span><span data-en="Core languages and frameworks">Lenguajes y frameworks principales</span></h3>
                 <ul class="primary-tools tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>Kotlin</li><li>Spring Boot</li><li>React</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul>
@@ -446,8 +470,19 @@
         <div class="container footer-inner">
             <a class="brand" href="#inicio"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-32 22 22)"><circle cx="22" cy="22" r="13.8"/><path d="M8.5 17.7C-1 19 -1 24 8.5 25.6Q22 29 35.5 25.6C45 24 45 19 35.5 17.7"/></g><circle cx="36" cy="6" r="2" fill="currentColor"/></svg><span>Benjamín Palma</span></a>
             <p>© <span id="current-year">2026</span> Benjamín Palma. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+            <button type="button" class="terminal-toggle" aria-keyshortcuts="/" hidden>
+                <span aria-hidden="true">&gt;_</span> Terminal <kbd>/</kbd>
+            </button>
             <a href="#inicio" class="text-link" data-en="Back to top">Volver arriba</a>
         </div>
     </footer>
+    <template id="case-control">
+        <button type="button" class="open-case" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M4 14v6h6M4 20l6-6"/></svg>
+        </button>
+    </template>
+    <div class="cursor-note" aria-hidden="true"></div>
+    <dialog class="project-view" aria-labelledby="case-heading"></dialog>
+    <dialog class="terminal" aria-label="Terminal"></dialog>
 </body>
 </html>

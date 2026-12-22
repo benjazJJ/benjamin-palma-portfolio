@@ -108,6 +108,7 @@ for (const button of languageButtons) {
             setLanguage(language);
             renderDial();
             updateProjectCount();
+            updateExplorerLanguage();
             if (atEnd) window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
             else if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
             updateIndicator();
@@ -225,7 +226,7 @@ function handleWheel(event) {
     const { deltaMode, deltaX, deltaY, timeStamp } = event;
     if (!wheelMotion.matches || !event.cancelable || event.defaultPrevented || !deltaY || deltaX ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-        event.target.closest?.('.site-nav.is-open, textarea, select, [contenteditable]')) {
+        event.target.closest?.('dialog, .site-nav.is-open, textarea, select, [contenteditable]')) {
         return stopGlide();
     }
 
@@ -402,12 +403,16 @@ for (const element of document.querySelectorAll('.button, .project-grid .project
 const light = document.querySelector('.hero-light');
 const twinkles = document.querySelector('.twinkles');
 for (let i = 0; i < 16; i++) {
+    const point = document.createElement('span');
     const star = document.createElement('i');
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 82 + '%';
+    point.style.left = (i % 8 + .5) * 12.5 + '%';
+    point.style.bottom = (i < 8 ? 25 : 50) + '%';
+    point.style.setProperty('--dx', (Math.random() - .5) * 10 + 'vw');
+    point.style.setProperty('--dy', (Math.random() - .74) * 54 + 'svh');
     star.style.animationDelay = -Math.random() * 10 + 's';
     star.style.animationDuration = 5 + Math.random() * 6 + 's';
-    twinkles.append(star);
+    point.append(star);
+    twinkles.append(point);
 }
 
 skyButton.hidden = false;
@@ -419,6 +424,7 @@ skyButton.addEventListener('click', () => {
 if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
         hero.classList.toggle('offscreen', !entry.isIntersecting);
+        syncClock();
     }).observe(hero);
 }
 
@@ -549,13 +555,49 @@ const pinStep = 90 / Math.max(1, cards.length - 1);
 hero.style.setProperty('--pin-step', pinStep);
 let selectedProject = 0;
 
+function worldSource(card) {
+    return card === cards[0] ? 'assets/orbita.webp' : 'assets/worlds/' + card.id.slice('proyecto-'.length) + '.webp';
+}
+
+// Keep the previous frame until its replacement is decoded, even with rapid input.
+let currentWorld = document.querySelector('.planet-axis img');
+let requestedWorld = currentWorld.getAttribute('src');
+async function showWorld(card) {
+    const src = worldSource(card);
+    if (requestedWorld === src) return;
+    requestedWorld = src;
+    if (currentWorld.getAttribute('src') === src) return;
+    const image = new Image();
+    image.alt = '';
+    image.src = src;
+    try {
+        await image.decode();
+    } catch {
+        if (src === requestedWorld) requestedWorld = currentWorld.getAttribute('src');
+        return;
+    }
+    if (requestedWorld !== src || currentWorld.getAttribute('src') === src) return;
+    const outgoing = currentWorld;
+    currentWorld = image;
+    outgoing.before(image);
+    outgoing.classList.add('departing');
+    if (reducedMotion.matches || !image.animate) {
+        outgoing.remove();
+    } else {
+        const fade = { duration: 420, easing: 'ease-in-out' };
+        image.animate([{ opacity: 0 }, { opacity: 1 }], fade);
+        const exit = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], fade);
+        exit.finished.finally(() => outgoing.remove());
+    }
+}
+
 function renderDial() {
     const card = cards[selectedProject];
     const number = n => String(n).padStart(2, '0');
     dialLink.href = '#' + card.id;
     dial.querySelector('.dial-index').textContent = number(selectedProject + 1) + ' / ' + number(cards.length);
     dial.querySelector('.dial-name').textContent = card.getAttribute('data-title-' + root.lang);
-    hero.style.setProperty('--planet-hue', card.dataset.hue + 'deg');
+    showWorld(card);
     hero.style.setProperty('--pin', -5 - pinStep * selectedProject);
 }
 
@@ -638,3 +680,174 @@ function showStage(index) {
 }
 showStage(0);
 notes.hidden = false;
+
+// Chile's local time follows Santiago's daylight-saving rules.
+const localClock = document.querySelector('.local-clock');
+const clockTime = localClock.querySelector('time');
+const secondHand = localClock.querySelector('.second-hand');
+const chileTime = new Intl.DateTimeFormat('es-CL', {
+    timeZone: 'America/Santiago', hourCycle: 'h23', hour: '2-digit', minute: '2-digit'
+});
+let clockTimer;
+function syncClock() {
+    clearTimeout(clockTimer);
+    if (document.hidden || hero.classList.contains('offscreen')) return;
+    const now = new Date();
+    const time = chileTime.format(now);
+    if (time !== clockTime.textContent) clockTime.textContent = time;
+    const moving = !reducedMotion.matches && !hero.classList.contains('paused');
+    secondHand.style.rotate = moving ? now.getSeconds() * 6 + 'deg' : '0deg';
+    const interval = moving ? 1000 : 60000;
+    clockTimer = setTimeout(syncClock, interval - now.getTime() % interval + 10);
+}
+localClock.hidden = false;
+document.addEventListener('visibilitychange', syncClock);
+reducedMotion.addEventListener('change', syncClock);
+skyButton.addEventListener('click', syncClock);
+syncClock();
+
+// Constellation edges represent technologies used together in a project.
+const mapPanel = document.querySelector('.constellation');
+const starMap = mapPanel.querySelector('.star-map');
+const mapLines = starMap.querySelector('svg');
+const relatedLinks = mapPanel.querySelector('.star-links');
+const toolsByProject = cards.map(card => [...card.querySelectorAll('.tags li')].map(el => el.textContent));
+const nodes = [
+    ['Spring Boot', 48, 45], ['Java', 285, 70], ['Kotlin', 462, 38],
+    ['MySQL', 62, 134], ['Python', 240, 171], ['Rocketbot', 432, 130],
+    ['Google Cloud', 40, 233], ['ML', 298, 248, 'Machine Learning'], ['Jenkins', 455, 211],
+    ['BigQuery', 78, 313], ['UML', 262, 321], ['Docker', 442, 306]
+].map(([name, x, y, label = name]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.title = label;
+    button.style.left = x / 6 + '%';
+    button.style.top = y / 3.6 + '%';
+    starMap.append(button);
+    const projects = cards.filter((card, i) => toolsByProject[i].some(tag => tag === label || tag.startsWith(label + ' ')));
+    const node = { button, x, y, label, projects };
+    button.addEventListener('click', () => selectTechnology(node));
+    return node;
+});
+
+const edges = [];
+for (const [index, from] of nodes.entries()) {
+    for (const to of nodes.slice(index + 1)) {
+        if (!from.projects.some(card => to.projects.includes(card))) continue;
+        const path = document.createElementNS(mapLines.namespaceURI, 'path');
+        path.setAttribute('d', 'M' + from.x + ' ' + from.y + ' L' + to.x + ' ' + to.y);
+        path.setAttribute('pathLength', '1');
+        mapLines.append(path);
+        edges.push({ from, to, path });
+    }
+}
+
+let activeNode;
+function selectTechnology(node) {
+    activeNode = node;
+    for (const { from, to, path } of edges) {
+        path.classList.toggle('lit', from === node || to === node);
+    }
+    for (const other of nodes) {
+        other.button.setAttribute('aria-pressed', other === node);
+        other.button.classList.toggle('connected', other.projects.some(card => node.projects.includes(card)));
+    }
+    mapPanel.querySelector('h3').textContent = node.label;
+    relatedLinks.replaceChildren(...node.projects.map(card => {
+        const link = document.createElement('a');
+        link.href = '#' + card.id;
+        link.textContent = card.getAttribute('data-title-' + root.lang);
+        link.addEventListener('click', () => {
+            if (card.hidden) filterProjects('all');
+        });
+        return link;
+    }));
+}
+
+function updateExplorerLanguage() {
+    selectTechnology(activeNode);
+    for (const card of cards) {
+        const text = (root.lang === 'es' ? 'Explorar ' : 'Explore ') + card.getAttribute('data-title-' + root.lang);
+        const control = card.querySelector('.open-case');
+        control.setAttribute('aria-label', text);
+    }
+}
+activeNode = nodes.find(node => node.label === 'Python');
+mapPanel.hidden = false;
+
+// Only fetch the dialog code on first use. Project details work independently.
+const terminalButton = document.querySelector('.terminal-toggle');
+let dialogsReady;
+async function openOverlay(card) {
+    if (document.querySelector('dialog[open]')) return;
+    if (!dialogsReady) {
+        dialogsReady = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'dialogs.js';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.append(script);
+        });
+    }
+    try {
+        await dialogsReady;
+    } catch {
+        dialogsReady = null;
+        if (card) card.querySelector('details').open = true;
+        else terminalButton.textContent = root.lang === 'es' ? 'Reintentar' : 'Retry';
+        return;
+    }
+    if (document.querySelector('dialog[open]')) return;
+    stopGlide();
+    if (card) openProjectView(card);
+    else openTerminal();
+}
+
+for (const card of cards) {
+    card.append(document.getElementById('case-control').content.cloneNode(true));
+    card.addEventListener('click', event => {
+        if (event.target.closest('a, details, .process, button:not(.open-case)')) return;
+        if (!event.target.closest('.open-case') && !window.getSelection().isCollapsed) return;
+        openOverlay(card);
+    });
+}
+updateExplorerLanguage();
+terminalButton.hidden = false;
+terminalButton.addEventListener('click', () => openOverlay());
+document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.repeat || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+        event.target.closest('dialog, input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    openOverlay();
+});
+
+// Keep the native cursor for text selection and touch input.
+const cursorNote = document.querySelector('.cursor-note');
+function hideNote() {
+    cursorNote.classList.remove('shown');
+}
+function followCursor(event) {
+    if (event.pointerType !== 'mouse' || event.buttons) return hideNote();
+    const target = event.target.closest('.project-art, .open-case, a[target="_blank"]');
+    if (!target || target.closest('dialog')) return hideNote();
+    const es = root.lang === 'es';
+    const label = target.matches('.evidence-image') ? (es ? 'Ampliar' : 'Enlarge') :
+        target.matches('a') ? '↗' : (es ? 'Explorar' : 'Explore');
+    if (cursorNote.textContent !== label) cursorNote.textContent = label;
+    const x = Math.min(event.clientX + 16, window.innerWidth - 95);
+    const y = event.clientY > window.innerHeight - 54 ? event.clientY - 42 : event.clientY + 16;
+    cursorNote.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    cursorNote.classList.add('shown');
+}
+function syncCursor() {
+    hideNote();
+    if (finePointer.matches && !reducedMotion.matches) document.addEventListener('pointermove', followCursor);
+    else document.removeEventListener('pointermove', followCursor);
+}
+window.addEventListener('scroll', hideNote, { passive: true });
+document.addEventListener('pointerdown', hideNote);
+document.addEventListener('pointerleave', hideNote);
+finePointer.addEventListener('change', syncCursor);
+reducedMotion.addEventListener('change', syncCursor);
+syncCursor();
