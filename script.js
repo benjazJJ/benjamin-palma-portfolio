@@ -86,22 +86,38 @@ function setTheme(theme) {
 setTheme(root.dataset.theme || 'dark');
 setLanguage(root.dataset.preferredLanguage || 'es');
 
+function transitionPreference(update) {
+    if (document.startViewTransition && !reducedMotion.matches) {
+        document.startViewTransition(update);
+    } else {
+        update();
+    }
+}
+
 for (const button of languageButtons) {
     button.addEventListener('click', () => {
-        setLanguage(button.dataset.language);
-        updateIndicator();
-        requestScrollRender();
-        savePreference('portfolio-language', button.dataset.language);
+        const language = button.dataset.language;
+        if (root.lang === language) return;
+
+        // Find the reading position before the transition overlay intercepts hit testing.
+        const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+        const anchor = document.elementFromPoint(window.innerWidth / 3, header.offsetHeight + 90)
+            ?.closest('article, section');
+        transitionPreference(() => {
+            const top = anchor?.getBoundingClientRect().top;
+            setLanguage(language);
+            if (atEnd) window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
+            else if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+            updateIndicator();
+            requestScrollRender();
+        });
+        savePreference('portfolio-language', language);
     });
 }
 
 themeButton.addEventListener('click', () => {
     const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    if (document.startViewTransition && !reducedMotion.matches) {
-        document.startViewTransition(() => setTheme(theme));
-    } else {
-        setTheme(theme);
-    }
+    transitionPreference(() => setTheme(theme));
     savePreference('portfolio-theme', theme);
 });
 
