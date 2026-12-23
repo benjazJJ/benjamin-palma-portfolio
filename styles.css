@@ -1060,6 +1060,10 @@ details[open] .plus::after { transform: scaleY(0); }
 .about-copy { color: var(--body); }
 .about-copy p + p { margin-top: .9rem; }
 .about-lead { color: var(--text); font-size: clamp(1.22rem, 2.4vw, 1.75rem); line-height: 1.38; letter-spacing: -.024em; font-weight: 550; }
+.education { margin-top: 1.75rem; padding-top: 1.35rem; border-top: 1px solid var(--line); }
+.education h3 { color: var(--accent); font-size: 1rem; }
+.education-degree { margin-top: .35rem; color: var(--text); font: 600 clamp(1.1rem, 2vw, 1.35rem)/1.35 var(--display); letter-spacing: -.02em; }
+.about-copy .education p + p { margin-top: .25rem; }
 .expertise { margin-top: clamp(2.25rem, 5vw, 4rem); }
 .expertise h3, .toolbox h3 { margin-bottom: 1rem; font-size: clamp(1.2rem, 2.4vw, 1.65rem); letter-spacing: -.033em; }
 .expertise-grid, .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
